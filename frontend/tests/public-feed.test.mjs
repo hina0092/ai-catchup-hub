@@ -10,6 +10,24 @@ after(() => server.close())
 const { default: FeedView } = await server.ssrLoadModule('/src/prototype/FeedView.vue')
 const { default: FeedFilters } = await server.ssrLoadModule('/src/components/FeedFilters.vue')
 
+test('article list keeps summaries and actions while details open as one full article', async () => {
+  const props = { stories: trialStories, publicMode: true, articleList: true, saveEnabled: true, shareEnabled: true, readEnabled: true }
+  const compact = await renderToString(createSSRApp(FeedView, props))
+  assert.equal((compact.match(/story-summary/g) || []).length, trialStories.length)
+  assert.doesNotMatch(compact, /class="explanation"|class="inline-conversation"|class="ask-story"/)
+  assert.match(compact, /id="open-polly" href="#card-polly"/)
+  assert.match(compact, /id="read-polly"/)
+  assert.match(compact, /class="save-story"/)
+  assert.match(compact, /id="share-polly"/)
+  const detail = await renderToString(createSSRApp(FeedView, { ...props, detailStory: trialStories[4] }))
+  assert.equal((detail.match(/<article /g) || []).length, 1)
+  assert.match(detail, /一覧へ戻る/)
+  assert.match(detail, /class="explanation"/)
+  assert.match(detail, /class="inline-conversation"/)
+  assert.match(detail, /class="ask-story"/)
+  assert.match(detail, /title="AIがツールを使う裏側、小さく作ると見えてくる。" aria-current="step"/)
+})
+
 test('search belongs to the header and keeps inactive counts out of the reading surface', async () => {
   const filters = { query: '', source: '', category: '', unreadOnly: false }
   const html = await renderToString(createSSRApp({ render: () => h(FeedView, { stories: trialStories, publicMode: true }, {

@@ -4,7 +4,7 @@
   "requests_per_run": 2,
   "generation_candidate": "short_diagram_v1",
   "generation_candidate_slots": 2,
-  "retained_cards": 30,
+  "retained_cards": 100,
   "max_age_days": 14,
   "article_hosts": ["zenn.dev", "github.blog", "aws.amazon.com", "openai.com", "blog.google", "www.anthropic.com"],
   "source_names": ["Zenn AI", "Zenn LLM", "GitHub Blog AI & ML", "AWS AI", "OpenAI News", "Google AI", "Anthropic News"]

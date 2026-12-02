@@ -7,6 +7,7 @@ import CommentAvatar from '../components/CommentAvatar.vue'
 import TopicSticker from '../components/TopicSticker.vue'
 import { topicIcon } from '../readerIcons.js'
 import { buildShareData, shareArticle, copyText } from '../shareText.js'
+import { followStory, updateVisibleStories } from '../followStory.js'
 
 const props = defineProps({
   stories: { type: Array, required: true },
@@ -36,6 +37,7 @@ const compact = computed(() => props.articleList && !props.detailStory)
 const countLabel = computed(() => String(props.stories.length).padStart(2, '0'))
 
 const activeId = ref(props.stories[0]?.id ?? null)
+const sidebar = ref(null)
 const active = computed(() => props.stories.findIndex(story => story.id === (props.detailStory?.id ?? activeId.value)))
 const expandedComments = ref(new Set())
 const asking = ref(null), askContext = ref(''), askReturnFocus = ref(null)
@@ -61,6 +63,7 @@ function replyLabel(story, parent) {
   return Number.isInteger(parent) && story.comments[parent] ? `${story.comments[parent][0]}へ` : '返信'
 }
 let observer, noticeTimer
+const visibleStoryElements = new Set()
 function notify(message) {
   emit('dismiss-feedback')
   notice.value = message
@@ -137,20 +140,23 @@ async function share(story) {
 }
 function observeStories() {
   observer?.disconnect()
+  visibleStoryElements.clear()
   document.querySelectorAll('[data-index]').forEach(el => observer?.observe(el))
 }
+watch(active, () => followStory(sidebar.value), { flush: 'post' })
 watch([() => props.stories, () => props.detailStory], async () => {
   sharing.value = null
   if (!props.stories.some(story => story.id === activeId.value)) activeId.value = props.stories[0]?.id ?? null
   await nextTick()
+  followStory(sidebar.value)
   observeStories()
 })
 onMounted(() => {
   nativeShare.value = typeof window.navigator.share === 'function'
   document.addEventListener('pointerdown', outsideShare)
   observer = new IntersectionObserver(entries => {
-    const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
-    if (visible.length) activeId.value = visible[0].target.dataset.storyId
+    const current = updateVisibleStories(visibleStoryElements, entries)
+    if (current) activeId.value = current
   }, { rootMargin: '-15% 0px -45% 0px', threshold: 0 })
   observeStories()
 })
@@ -174,7 +180,7 @@ onUnmounted(() => { observer?.disconnect(); clearTimeout(noticeTimer); document.
     <button :aria-pressed="savedView" @click="changeView('saved')"><img class="nav-art" :src="brandBase + 'saved-folder.svg'" width="38" height="38" alt=""><span class="view-label">保存済み <span class="view-count">{{ savedUrls.length }}</span></span></button>
   </nav>
   </div>
-  <aside class="desktop-note">
+  <aside ref="sidebar" class="desktop-note">
     <div class="brand-window-title" aria-hidden="true"><span>TECHMIN / little discoveries</span><span>− □ ×</span></div>
     <img class="brand-characters" :src="brandBase + 'mint-loppy-game.jpg'" alt="片耳がミント色の猫・ミントと、青いフロッピーディスク・ロッピー" width="1024" height="558">
     <p class="eyebrow">YOUR DAILY TECH FIX</p>
