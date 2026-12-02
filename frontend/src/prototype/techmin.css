@@ -427,3 +427,46 @@ button, .source-card { transition: background-color .18s, border-color .18s, box
 .story .share-options > button:hover { background: #ddf7f0; }
 .offline-ready { color: #315b50; font-size: 12px; margin: 10px 0; }
 @media (max-width: 900px) { .story { scroll-margin-top: 72px; } }
+
+.article-list .story-summary {
+  position: relative;
+  margin: 12px;
+  padding: 20px clamp(16px, 3.5vw, 28px) 14px;
+  border: 1px solid #c8dfeb;
+  border-radius: 12px;
+}
+.story.story-summary:hover, .story.story-summary:focus-within {
+  border-color: #7eb7ba;
+}
+.story.story-summary h2 {
+  margin: 12px 0 8px;
+  font-size: clamp(18px, 2vw, 23px);
+  letter-spacing: normal;
+  text-decoration: none;
+}
+.story-summary h2 a { color: inherit; text-decoration: none; }
+.story-summary h2 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.story-summary h2 a::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+.story-summary h2 a:focus-visible::after { outline: 2px solid #176b68; outline-offset: 2px; }
+.story-summary .lead {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin: 0;
+  color: #415c6c;
+  font-size: 14px;
+  line-height: 1.75;
+}
+.story-summary .actions > button, .story-summary .share-action { position: relative; z-index: 1; }
+.detail-navigation { padding: 10px clamp(16px, 3.5vw, 28px); }
+.detail-navigation button {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid #a1c9c9;
+  border-radius: 8px;
+  background: #f8fcff;
+  color: #22596a;
+  font-size: 13px;
+  font-weight: 700;
+}

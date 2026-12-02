@@ -26,10 +26,11 @@ async function toggleRead(story) {
   read.setRead(story.url, !wasRead)
   undoRead.value = { url: story.url, wasRead }
   await nextTick()
-  if (!visibleStories.value.some(item => item.url === story.url) && !legacySaved.value.some(item => item.url === story.url)) undoButton.value?.focus()
+  if (!detailStory.value && !visibleStories.value.some(item => item.url === story.url) && !legacySaved.value.some(item => item.url === story.url)) undoButton.value?.focus()
 }
 async function dismissRead() {
-  const story = visibleStories.value.find(story => story.url === undoRead.value?.url)
+  const story = (detailStory.value?.url === undoRead.value?.url ? detailStory.value : null)
+    ?? visibleStories.value.find(story => story.url === undoRead.value?.url)
   undoRead.value = null
   await nextTick()
   const target = story ? document.getElementById(`read-${story.id}`) : document.getElementById('feed-content')
@@ -41,7 +42,7 @@ async function restoreRead() {
   await dismissRead()
 }
 const savedView = ref(false)
-const feedView = ref(null)
+const detailStory = ref(null)
 const routeNotice = ref('')
 let routeSequence = 0
 let lastRouteHash = null
@@ -60,34 +61,63 @@ const legacySaved = computed(() => {
 function changeFilters(change) { Object.assign(filters.value, change) }
 function clearFilters() { Object.assign(filters.value, emptyFilters()) }
 async function readView(event) {
-  if (event?.type === 'hashchange' && lastRouteHash === window.location.hash) return
-  lastRouteHash = window.location.hash
-  const route = parseFeedRoute(window.location.hash)
+  const hash = window.location.hash
+  if (event?.type === 'hashchange' && lastRouteHash === hash) return
+  lastRouteHash = hash
+  const previousStory = detailStory.value
+  const state = window.history.state
+  const route = parseFeedRoute(hash)
+    ?? (previousStory && state?.listView ? { view: state.listView } : null)
   if (!route) return
   const sequence = ++routeSequence
   routeNotice.value = ''
+  detailStory.value = null
   if (route.id) {
     const target = resolveCard(route.id, stories, savedReaderStories(saved.items.value, stories))
     if (target) {
-      savedView.value = target.view === 'saved'
-      clearFilters()
+      savedView.value = (state?.returnView ?? target.view) === 'saved'
+      detailStory.value = target.story
       await nextTick()
-      if (sequence === routeSequence) feedView.value?.navigateTo(target.story.id)
+      if (sequence !== routeSequence) return
+      window.scrollTo({ top: 0, behavior: 'instant' })
+      document.getElementById(`title-${target.story.id}`)?.focus({ preventScroll: true })
       return
     }
     routeNotice.value = window.navigator.onLine ? '現在の掲載記事と、このブラウザーの保存記事に見つかりません。' : 'オフラインで利用できる記事に見つかりません。接続後にもう一度お試しください。'
   } else if (route.invalid) routeNotice.value = '記事リンクの形式を確認してください。'
   savedView.value = route.view === 'saved'
   await nextTick()
-  if (sequence === routeSequence && event?.type === 'popstate') window.scrollTo({ top: window.history.state?.feedScroll ?? 0, behavior: 'instant' })
+  if (sequence !== routeSequence || (!previousStory && event?.type !== 'popstate')) return
+  window.scrollTo({ top: state?.feedScroll ?? 0, behavior: 'instant' })
+  if (previousStory) {
+    const link = document.getElementById(`open-${previousStory.id}`)
+    const target = link ?? document.getElementById('feed-content')
+    target?.focus({ preventScroll: true })
+  }
+}
+function openStory(story, event) {
+  if (event && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return
+  event?.preventDefault()
+  const hash = `#card-${story.id}`
+  if (window.location.hash === hash) return
+  if (detailStory.value) {
+    window.history.replaceState(window.history.state, '', hash)
+  } else {
+    const returnView = savedView.value ? 'saved' : 'feed'
+    window.history.replaceState({ ...window.history.state, feedScroll: window.scrollY, listView: returnView }, '')
+    window.history.pushState({ returnView }, '', hash)
+  }
+  readView()
+}
+function returnToList() {
+  if (window.history.state?.returnView) window.history.back()
+  else selectView(savedView.value ? 'saved' : 'feed')
 }
 function selectView(view) {
-  routeSequence++
-  routeNotice.value = ''
   window.history.replaceState({ ...window.history.state, feedScroll: window.scrollY }, '')
-  savedView.value = view === 'saved'
-  window.history.pushState(null, '', savedView.value ? '#saved' : '#feed')
-  window.scrollTo({ top:0, behavior:'instant' })
+  window.history.pushState(null, '', view === 'saved' ? '#saved' : '#feed')
+  readView()
+  window.scrollTo({ top: 0, behavior: 'instant' })
 }
 function toggleSave(story) {
   saved.bookmark({ url:story.url, title:story.title, source:story.source, reader_story:story })
@@ -115,11 +145,11 @@ const edition = {
 }
 </script>
 <template>
-  <FeedView ref="feedView" :stories="visibleStories" public-mode :edition="edition" save-enabled share-enabled
+  <FeedView :stories="visibleStories" article-list :detail-story="detailStory" public-mode :edition="edition" save-enabled share-enabled
     :saved-view="savedView" :saved-urls="savedUrls" :legacy-saved="legacySaved"
     :storage-warning="[saved.warning.value, read.warning.value].filter(Boolean).join(' ')" :read-urls="read.urls.value" read-enabled
     @toggle-read="toggleRead" @dismiss-feedback="undoRead = null"
-    @change-view="selectView" @toggle-save="toggleSave" @remove-legacy="saved.bookmark">
+    @open-story="openStory" @return-to-list="returnToList" @change-view="selectView" @toggle-save="toggleSave" @remove-legacy="saved.bookmark">
     <template #search><FeedFilters :filters="filters" :options="options" :count="visibleStories.length + legacySaved.length" :total="allSearchable.length" @change="changeFilters" @clear="clearFilters"><label class="unread-filter"><input type="checkbox" :checked="filters.unreadOnly" @change="changeFilters({ unreadOnly: $event.target.checked })">未読だけ</label></FeedFilters></template>
     <template #offline-status><p v-if="offline.ready.value && !offline.offline.value" class="offline-ready">✓ オフラインの準備ができています</p></template>
     <template #filters>
