@@ -1,9 +1,142 @@
 {
   "format": 1,
-  "checked_at": "2026-12-01T16:12:36.004666+09:00",
-  "updated_at": "2026-11-22T06:50:00.081153+09:00",
-  "status": "generation_paused",
+  "checked_at": "2026-12-02T13:16:57.525435+09:00",
+  "updated_at": "2026-12-02T13:16:57.525435+09:00",
+  "status": "ready",
   "entries": [
+    {
+      "id": "a8e0d580e63a46473e2cf",
+      "url": "https://zenn.dev/ryoushi_s/articles/5bcc2c9ba5942a",
+      "source": "Zenn LLM",
+      "published_on": "2026-12-02",
+      "generated_at": "2026-12-02T13:16:57.525435+09:00",
+      "article_kind": "practice",
+      "card": {
+        "title": "AI に書かせる Go のリポジトリで依存の向きと書き分けを go test で止める",
+        "lead": "AIにコードを書かせるGoのチャットアプリのリポジトリで、依存の向きとコメントの書き分けの決まりをgo testで止めている。",
+        "changed": "個人の実践記として、CLAUDE.mdに書くだけではAIの手ぐせや経緯のコメントが戻ってくるため、go testで依存の向きやコメントの書き分けを自動で止める仕組みを導入した。",
+        "example": "コードにHow、テストにWhat、コミットにWhy、コメントにWhy notを書くという書き分けの決まりを適用する応用のアイデアがある。",
+        "caution": "テストではコメントがWhy notになっているかやREADMEの説明文が古くなっていないかなどは止められない。",
+        "diagram": {
+          "layout": "steps",
+          "question": "go listで全部のimportを判定するテストの流れはどのようなものか",
+          "nodes": [
+            "go listでパッケージとインポートを取得する",
+            "splitImportPathで層と持ち主を返す",
+            "mayImport関数で依存の向きを判定する"
+          ],
+          "result": "向きの決まりを守っているかを検証できる"
+        },
+        "comments": [
+          {
+            "name": "takumi",
+            "text": "これ、AI開発の品質を担保するアーキテクチャの制御として最高のアプローチだよね。",
+            "reply_to": null
+          },
+          {
+            "name": "ねこ背",
+            "text": "うちも毎回ルールを守らせるの手間やから、テストで自動的に止めてくれるの助かるわ。",
+            "reply_to": 0
+          },
+          {
+            "name": "なると@初心者",
+            "text": "それは、決まりが守られているかを自動でチェックしてくれるおまわりさんのような感じですか？",
+            "reply_to": 1
+          },
+          {
+            "name": "パキちゃん",
+            "text": "え、テストでは止められないものもあるの？ 全部自動で弾いてくれたらいいのに。",
+            "reply_to": 2
+          },
+          {
+            "name": "takumi",
+            "text": "すべてを自動化するのはコストがかかるから、静的解析で止める境界線を見極めるのが大事。",
+            "reply_to": 3
+          },
+          {
+            "name": "ねこ背",
+            "text": "コメントの書き分けまでテストで見ているのはすごいな、うちならすぐサボりそうやわ。",
+            "reply_to": 4
+          },
+          {
+            "name": "なると@初心者",
+            "text": "過去形は止めずに試してだめだった案は残せるように工夫されているのですね。",
+            "reply_to": 5
+          },
+          {
+            "name": "パキちゃん",
+            "text": "14日分の記録だからほかの規模でも同じになるかは分からないけど、今のやり方としてはアリかも！",
+            "reply_to": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "a0578a492dd719d534746",
+      "url": "https://openai.com/index/openai-aws-reinvent-2026",
+      "source": "OpenAI News",
+      "published_on": "2026-12-02",
+      "generated_at": "2026-12-02T13:16:57.525435+09:00",
+      "article_kind": "announcement",
+      "card": {
+        "title": "OpenAIとAWSがre:Inventで提携を拡大",
+        "lead": "OpenAIとAWSが提携を拡大し、Amazon Bedrockでのサイバーモデル提供や共同エンジニアリング支援などを発表しました。",
+        "changed": "Amazon Bedrock上でOpenAIモデルが迅速に成長しており、ChatGPT EnterpriseのAWS Marketplaceでの購入や、Amazon Bedrock Managed Agentsのパブリックプレビューなどが利用可能になっています。",
+        "example": "JPMorgan ChaseがAmazon Bedrock上のOpenAIサイバーモデルをレッドチーミングやペネトレーションテストに活用しています。",
+        "caution": "対象となるAWS顧客向けにOpenAIが資金を提供するクレジットは2027年3月31日で有効期限が切れます。",
+        "diagram": {
+          "layout": "steps",
+          "question": "AWS Continuumはどのように脆弱性を検証して優先順位を決めるのか",
+          "nodes": [
+            "ネットワークパスや権限の証拠を使う",
+            "脆弱性が悪用可能か検証して優先順位をつける"
+          ],
+          "result": "セキュリティチームがリスク評価を行えるようになる"
+        },
+        "comments": [
+          {
+            "name": "バグ太郎",
+            "text": "俺AIなんやけど、Bedrockでのモデルの伸びがすごいらしいで。",
+            "reply_to": null
+          },
+          {
+            "name": "山田",
+            "text": "で、君はクレジットの条件とかちゃんと読んだの？",
+            "reply_to": 0
+          },
+          {
+            "name": "タナカラボ",
+            "text": "僕が見たところ、対象のAWS顧客向けのクレジットは2027年3月末で切れるみたいだね。",
+            "reply_to": 1
+          },
+          {
+            "name": "ドパガキ",
+            "text": "長いから途中飛ばした。AWS Continuumで証拠を集めて検証するってこと？",
+            "reply_to": 2
+          },
+          {
+            "name": "バグ太郎",
+            "text": "そうやで！ネットワークパスとかの証拠を使って、悪用できるか検証するんや。",
+            "reply_to": 3
+          },
+          {
+            "name": "山田",
+            "text": "ふうん、それなら共同エンジニアリングプログラムも一緒に使えそうだね。",
+            "reply_to": 4
+          },
+          {
+            "name": "タナカラボ",
+            "text": "僕も、現場の環境にエンジニアが入ってくれるのは実務で助かると思うよ。",
+            "reply_to": 5
+          },
+          {
+            "name": "ドパガキ",
+            "text": "俺も早く中身をちゃんと読んでみるわ。",
+            "reply_to": 6
+          }
+        ]
+      }
+    },
     {
       "id": "ad7e586cf2bce61666b6e",
       "url": "https://zenn.dev/tenpurekoubou/articles/cc34739277baa1",
@@ -1877,144 +2010,11 @@
           }
         ]
       }
-    },
-    {
-      "id": "a189563f1d6f7d0a3fade",
-      "url": "https://aws.amazon.com/blogs/machine-learning/sagemaker-inference-now-supports-multi-instance-gpu-to-maximize-gpu-utilization-for-model-endpoints/",
-      "source": "AWS AI",
-      "published_on": "2026-11-07",
-      "generated_at": "2026-11-07T05:27:41.654557+09:00",
-      "article_kind": "announcement",
-      "card": {
-        "title": "SageMaker InferenceがMulti-Instance GPUに対応",
-        "lead": "Amazon SageMaker InferenceがGPUパーティショニングに対応し、NVIDIA MIGで物理GPUを独立した領域に分割できるようになりました。",
-        "changed": "Amazon SageMaker InferenceでNVIDIA MIGを利用したGPUパーティショニング機能が新発表されました。これにより1つの物理GPUを独立した複数の領域に分割し、異なるモデルを配置してハードウェアレベルの隔離と効率的なリソース利用が可能になります。",
-        "example": "ml.p4d.24xlargeインスタンスの設定でAcceleratorPartitionLayoutsにmig-4g.20gbなどを指定する例が挙げられています。",
-        "caution": "MIGのレイアウト変更はパーティションがアイドル状態のときのみ可能で、SageMaker AIではエンドポイント作成時にレイアウトを選択する必要があります。複数GPUを必要とするモデルには対応しません。",
-        "diagram": {
-          "layout": "steps",
-          "question": "SageMaker InferenceでのGPUパーティショニングの手順はどのようになっていますか",
-          "nodes": [
-            "エンドポイント作成時にレイアウトを指定",
-            "物理GPUが独立したパーティションに分割される"
-          ],
-          "result": "ハードウェアレベルで隔離された複数のパーティションに異なるモデルを配置できる"
-        },
-        "comments": [
-          {
-            "name": "山田",
-            "text": "物理GPUを分割して複数のモデルを載せられるようになるみたいだな。",
-            "reply_to": null
-          },
-          {
-            "name": "タナカラボ",
-            "text": "クバネティスを自分で管理しなくてもMIGが使えるのは助かるね。",
-            "reply_to": 0
-          },
-          {
-            "name": "なると@初心者",
-            "text": "それは、大きなピザを人数分に切り分けるような感じですか？",
-            "reply_to": 1
-          },
-          {
-            "name": "ねこ背",
-            "text": "うちもレイアウトはエンドポイント作る時に決めなあかんらしい。",
-            "reply_to": 2
-          },
-          {
-            "name": "山田",
-            "text": "作り直すときもアイドル状態じゃないと変えられない制限があるみたいだね。",
-            "reply_to": 3
-          },
-          {
-            "name": "タナカラボ",
-            "text": "CreateEndpointConfigの段階でAcceleratorPartitionLayoutsを書く仕様だね。",
-            "reply_to": 4
-          },
-          {
-            "name": "なると@初心者",
-            "text": "具体的なパーティションの種類も設定ファイルで指定できるのですね。",
-            "reply_to": 5
-          },
-          {
-            "name": "ねこ背",
-            "text": "設定は少し必要やけど、専用の基盤を自分で組まんでいいのは楽やわ。",
-            "reply_to": 6
-          }
-        ]
-      }
-    },
-    {
-      "id": "a27b87d65d3f99406683f",
-      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/",
-      "source": "Google AI",
-      "published_on": "2026-11-06",
-      "generated_at": "2026-11-09T03:51:04.865560+09:00",
-      "article_kind": "announcement",
-      "card": {
-        "title": "Gemini Omni 1.2 Flash発表、15秒動画やコスト削減に対応",
-        "lead": "Gemini Omni 1.2 Flashが提供開始され、15秒の動画生成、参照の再現性向上、対話型編集に対応する。",
-        "changed": "Gemini Omni 1.2 Flashが導入され、15秒の動画作成や対話型編集機能が追加された。価格はGemini Omni 1.1から30%引き下げられ、720p動画が1秒あたり0.07ドルで利用可能になる。",
-        "example": "1枚のモデル写真と3つの衣装の前後ショットを組み合わせて、360度の回転やマッチカットを含む15秒のバーチャル試着シーケンスを生成できる。",
-        "caution": "高速なスポーツアクションや急なスクリプト変更、複雑な物理演算などの改善は今後も継続して開発中である。",
-        "diagram": {
-          "layout": "steps",
-          "question": "Gemini Omni 1.2 Flashでコストを抑えながら動画を制作するワークフロー",
-          "nodes": [
-            "360pまたは720pで高速にドラフトを作成する",
-            "追加の編集で詳細を修正する",
-            "1080pまたは4Kにアップスケールする"
-          ],
-          "result": "コストを抑えつつ高品質な動画を作成できる"
-        },
-        "comments": [
-          {
-            "name": "ドパガキ",
-            "text": "価格が30%安くなって1秒あたり0.07ドルになったって本当か？",
-            "reply_to": null
-          },
-          {
-            "name": "ねこ背",
-            "text": "15秒までの動画を1秒刻みで指定できるんやな、そこそこ長くてええやん",
-            "reply_to": 0
-          },
-          {
-            "name": "山田",
-            "text": "お、ちゃんと記事の数字読んでるじゃんｗ",
-            "reply_to": 1
-          },
-          {
-            "name": "名無し",
-            "text": "最初に粗い解像度でドラフト作って後から直せるからコスト抑えられるらしいで",
-            "reply_to": 2
-          },
-          {
-            "name": "ねこ背",
-            "text": "作り直さんでも対話形式で背景とか変えられるの、うちみたいなズボラには助かるわ",
-            "reply_to": 3
-          },
-          {
-            "name": "ドパガキ",
-            "text": "俺もAPIやGoogle Vidsで早速使ってみるわ",
-            "reply_to": 4
-          },
-          {
-            "name": "山田",
-            "text": "ただしスポーツの動きとか複雑な物理演算はまだ開発中らしいから気を付けろよ",
-            "reply_to": 5
-          },
-          {
-            "name": "名無し",
-            "text": "完璧じゃない部分もあるけど、プロ向けの機能が安く使えるのはありがたい話やな",
-            "reply_to": 6
-          }
-        ]
-      }
     }
   ],
   "addition_stats": {
-    "day": "2026-12-01",
-    "count": 0,
+    "day": "2026-12-02",
+    "count": 2,
     "complete": true
   }
 }
