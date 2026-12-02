@@ -40,6 +40,7 @@ FILES = (
     'tests/test_daily_cards.py', 'tests/test_daily_remote.py',
     'frontend/src/PublicFeed.vue', 'frontend/src/dailyStories.js', 'frontend/src/daily-feed.json',
     'frontend/tests/daily-feed.test.mjs',
+    'frontend/src/followStory.js', 'frontend/tests/follow-story.test.mjs',
     'frontend/src/prototype/FeedView.vue', 'frontend/src/prototype/trialStories.js',
     'frontend/src/prototype/prototype.css', 'frontend/tests/public-feed.test.mjs',
     'collector/gemini.py', 'collector/gemini_config.json', 'collector/article_source.py',

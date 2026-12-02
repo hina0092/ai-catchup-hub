@@ -24,6 +24,7 @@ STATUSES = {'waiting', 'ready', 'no_new', 'budget_limit', 'generation_paused',
             'source_unavailable', 'invalid_outputs', 'rate_limit', 'provider_error'}
 HOSTS = {'zenn.dev', 'github.blog', 'aws.amazon.com', 'openai.com', 'blog.google', 'www.anthropic.com'}
 LOGGER = logging.getLogger(__name__)
+MAX_RETAINED_CARDS = 100
 DAILY_PROMPT = PROMPT.replace(
     '入力は公開記事を人が確認して要点化した資料です。全文ではありません。',
     '入力evidence_candidatesは公開記事から機械抽出した本文の一部と見出しです。人の確認済み要点ではなく、全文とも限りません。')
@@ -40,7 +41,7 @@ def configuration(value):
             or type(value.get('daily_requests')) is not int or not 1 <= value['daily_requests'] <= 3
             or type(value.get('requests_per_run', value.get('daily_requests'))) is not int
             or not 1 <= value.get('requests_per_run', value['daily_requests']) <= value['daily_requests']
-            or type(value.get('retained_cards')) is not int or not 5 <= value['retained_cards'] <= 30
+            or type(value.get('retained_cards')) is not int or not 5 <= value['retained_cards'] <= MAX_RETAINED_CARDS
             or type(value.get('max_age_days')) is not int or not 1 <= value['max_age_days'] <= 30
             or not isinstance(value.get('article_hosts'), list) or not value['article_hosts']
             or not set(value['article_hosts']).issubset(HOSTS)
@@ -79,7 +80,7 @@ def checked_feed(value):
             or set(value) not in ({'format', 'checked_at', 'updated_at', 'status', 'entries'},
                                   {'format', 'checked_at', 'updated_at', 'status', 'entries', 'addition_stats'})
             or value['format'] != 1 or value['status'] not in STATUSES
-            or not isinstance(value['entries'], list) or len(value['entries']) > 30):
+            or not isinstance(value['entries'], list) or len(value['entries']) > MAX_RETAINED_CARDS):
         raise ValueError('daily feed schema')
     for name in ('checked_at', 'updated_at'):
         if value[name] is not None:
@@ -88,7 +89,7 @@ def checked_feed(value):
         stats = value['addition_stats']
         if (not isinstance(stats, dict) or set(stats) != {'day', 'count', 'complete'}
                 or not isinstance(stats['day'], str) or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', stats['day'])
-                or type(stats['count']) is not int or not 0 <= stats['count'] <= 30
+                or type(stats['count']) is not int or not 0 <= stats['count'] <= MAX_RETAINED_CARDS
                 or type(stats['complete']) is not bool or value['checked_at'] is None
                 or stats['day'] > timestamp(value['checked_at']).astimezone(JST).date().isoformat()):
             raise ValueError('daily addition stats')

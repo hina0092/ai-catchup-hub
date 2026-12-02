@@ -29,6 +29,34 @@ def provider(model, key, article):
 
 
 class DailyCardsTests(TestCase):
+    def test_hundred_cards_survive_loading_and_new_addition_replaces_oldest(self):
+        self.assertEqual(CONFIG['retained_cards'], 100)
+        feed = self.generate(rows=[row(0)])
+        template = feed['entries'][0]
+        feed['entries'] = []
+        for index in range(100):
+            entry = deepcopy(template)
+            entry.update(id=f'a{index:020x}', url=f'https://zenn.dev/articles/retained-{index}',
+                         published_on=(NOW - timedelta(days=index + 1)).date().isoformat())
+            feed['entries'].append(entry)
+        checked_feed(feed)
+        oldest = feed['entries'][-1]['id']
+        oversized = deepcopy(feed)
+        extra = deepcopy(template)
+        oversized['entries'].append(extra)
+        with self.assertRaises(ValueError):
+            checked_feed(oversized)
+        for limit in (4, 101, True, '100'):
+            with self.subTest(limit=limit), self.assertRaises(ValueError):
+                configuration({**CONFIG, 'retained_cards': limit})
+        send = Mock(side_effect=provider)
+        updated = self.generate(rows=[row(1)], feed=feed, provider=send, now=NOW + timedelta(days=1))
+        checked_feed(updated)
+        self.assertEqual(len(updated['entries']), 100)
+        self.assertNotIn(oldest, {entry['id'] for entry in updated['entries']})
+        self.assertEqual(updated['entries'][0]['url'], row(1)['url'])
+        self.assertEqual(send.call_count, 1)
+
     def test_two_candidate_slots_keep_stable_third_after_rejections_and_restart(self):
         config = json.loads((ROOT / 'collector/daily_config.json').read_text(encoding='utf-8'))
         self.assertEqual(config['generation_candidate_slots'], 2)

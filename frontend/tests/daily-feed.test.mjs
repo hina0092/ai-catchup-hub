@@ -45,6 +45,23 @@ test('invalid URLs, dates, replies and missing fields are rejected before deploy
     const f=structuredClone(fixture);mutate(f);assert.throws(()=>dailyStories(f))
   }
 })
+test('one hundred stories render and the next entry exceeds the supported feed size', async () => {
+  const feed = structuredClone(fixture)
+  feed.entries = Array.from({ length: 100 }, (_, i) => ({
+    ...structuredClone(fixture.entries[0]),
+    id: `a${i.toString(16).padStart(20, '0')}`,
+    url: `https://zenn.dev/example/articles/retained-${i}`,
+  }))
+  const stories = dailyStories(feed)
+  assert.equal(stories.length, 100)
+  const html = await renderToString(createSSRApp(FeedView, { stories, publicMode: true, articleList: true }))
+  assert.equal((html.match(/<article /g) || []).length, 100)
+  assert.equal((html.match(/story-summary/g) || []).length, 100)
+  feed.entries.push({ ...feed.entries[0], id: `a${'f'.repeat(20)}`, url: 'https://zenn.dev/example/articles/extra' })
+  assert.throws(() => dailyStories(feed))
+  assert.equal(additionSummary({ ...feed, addition_stats: { day: '2026-10-25', count: 100, complete: false } }).count, 100)
+})
+
 test('display time is explicitly JST and unknown time does not claim a successful update', () => {
   assert.match(displayTime('2026-10-25T10:18:00Z'),/2026\/10\/25 19:18/)
   assert.equal(displayTime(null),'未実行')
@@ -60,7 +77,7 @@ test('addition summaries use persisted JST daily totals and distinguish confirme
   assert.equal(legacy.complete, false)
   assert.equal(additionSummary({ checked_at: null, entries: [] }), null)
   assert.equal(additionSummary({ ...feed, checked_at:'2026-10-27T05:00:00+09:00', status:'source_unavailable' }).label, '10/26：2件追加')
-  for (const change of [{ count: -1 }, { count: 31 }, { complete: 1 }, { day: '2026-10-27' }]) {
+  for (const change of [{ count: -1 }, { count: 101 }, { complete: 1 }, { day: '2026-10-27' }]) {
     assert.throws(() => additionSummary({ ...feed, addition_stats: { ...feed.addition_stats, ...change } }))
   }
 })

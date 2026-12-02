@@ -1,3 +1,4 @@
+const MAX_RETAINED_CARDS = 100
 const kinds = {
   announcement: ['AIの最新情報', '✨', 'sonnet'],
   research: ['AIの研究', '🔬', 'skills'],
@@ -17,7 +18,7 @@ function validDay(v) {
   return typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v) && Number.isFinite(Date.parse(v)) && new Date(v).toISOString().slice(0, 10) === v
 }
 export function dailyStories(feed) {
-  if (feed?.format !== 1 || !statuses.has(feed.status) || !Array.isArray(feed.entries) || feed.entries.length > 30
+  if (feed?.format !== 1 || !statuses.has(feed.status) || !Array.isArray(feed.entries) || feed.entries.length > MAX_RETAINED_CARDS
       || !['checked_at', 'updated_at'].every(k => feed[k] === null || validTime(feed[k]))
       || (feed.entries.length && !validTime(feed.updated_at))) throw new Error('invalid daily feed')
   const seen = new Set()
@@ -66,7 +67,7 @@ export function additionSummary(feed) {
   const checkedDay = jstDay(feed.checked_at)
   const stats = feed.addition_stats
   if (stats !== undefined && (!stats || !validDay(stats.day) || !checkedDay || stats.day > checkedDay
-      || !Number.isInteger(stats.count) || stats.count < 0 || stats.count > 30 || typeof stats.complete !== 'boolean')) throw new Error('invalid addition stats')
+      || !Number.isInteger(stats.count) || stats.count < 0 || stats.count > MAX_RETAINED_CARDS || typeof stats.complete !== 'boolean')) throw new Error('invalid addition stats')
   const day = stats?.day ?? checkedDay
   if (!day) return null
   const count = stats?.count ?? feed.entries.filter(entry => jstDay(entry.generated_at) === day).length
