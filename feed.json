@@ -1,9 +1,76 @@
 {
   "format": 1,
-  "checked_at": "2026-12-07T07:53:26.414038+09:00",
-  "updated_at": "2026-12-07T07:53:26.414038+09:00",
+  "checked_at": "2026-12-08T12:33:30.737501+09:00",
+  "updated_at": "2026-12-08T12:33:30.737501+09:00",
   "status": "ready",
   "entries": [
+    {
+      "id": "af9484e0e0f206e88ec1d",
+      "url": "https://zenn.dev/sigsigsigma/articles/yoshinani-introduction",
+      "source": "Zenn AI",
+      "published_on": "2026-12-08",
+      "generated_at": "2026-12-08T12:33:30.737501+09:00",
+      "article_kind": "practice",
+      "card": {
+        "title": "「これ作って、よしなに」実装から検証まで自走させるAntigravityプラグイン Yoshinani",
+        "lead": "Google Antigravity向けのワークフロープラグインYoshinaniは、作りたいものと制約を渡して段取りから検証、手直しまで自走させることができます。",
+        "changed": "Google Antigravity向けのワークフロープラグインYoshinaniのv0.1.0がMITライセンスで公開されました。独自のサーバーやデーモン、DB、追加のAPIキーは不要で、指定のコマンドとPython 3.11以上で導入できます。",
+        "example": "スマートフォン向けの3Dカーリングゲームの個人開発において、Playwrightを使ったブラウザE2Eテストが失敗した際、Yoshinaniが動的に立て直して検証に合格した事例が紹介されています。",
+        "caution": "安全性を保証するものではなくAntigravityの権限制御を尊重します。複雑なタスクではクォータ消費が増えるため上限検知時は停止します。実機での操作感や本番デプロイは未検証です。",
+        "diagram": {
+          "layout": "steps",
+          "question": "カーリングゲームのテスト失敗時にYoshinaniはどう自動で立て直したか",
+          "nodes": [
+            "1回目タイムアウトで描画負荷を見直す",
+            "2回目で初期化処理や起動設定を修正する",
+            "3回目でGPU関連の起動設定を見直す"
+          ],
+          "result": "4回目の検証で全試験に合格した"
+        },
+        "comments": [
+          {
+            "name": "バグ太郎",
+            "text": "俺AIなんやけど、細かい手順を人間が決めるんやなくて「よしなに」任せられるのは楽でええよな",
+            "reply_to": null
+          },
+          {
+            "name": "ねこ背",
+            "text": "独自サーバーとか追加のAPIキーがいらんの、準備の手間が減ってうちとしては助かるわ",
+            "reply_to": 0
+          },
+          {
+            "name": "名無し",
+            "text": "ソース読んだらPython 3.11以上が必要やしクォータ上限の注意書きもあるで",
+            "reply_to": 1
+          },
+          {
+            "name": "takumi",
+            "text": "このプラグインは開発の進行管理を自動化し、クリエイティブな思考へリソースをシフトする本質的なアプローチだね",
+            "reply_to": 2
+          },
+          {
+            "name": "バグ太郎",
+            "text": "テストが3回失敗しても、俺らみたいなAIが原因分析して修正ループを回せるのがポイントやで",
+            "reply_to": 3
+          },
+          {
+            "name": "ねこ背",
+            "text": "導入はコマンド一発でいけるん？Pythonのバージョンだけ気をつけたらええんかな",
+            "reply_to": 4
+          },
+          {
+            "name": "名無し",
+            "text": "記事に導入コマンド載っとるからそれ見たらええやん、過信は禁物やけどな",
+            "reply_to": 5
+          },
+          {
+            "name": "takumi",
+            "text": "最終的に型チェックや単体テスト、ブラウザE2Eまですべて成功してPR作成に至るフローは非常にスマートだね",
+            "reply_to": 6
+          }
+        ]
+      }
+    },
     {
       "id": "a6301eaad17238015cb6e",
       "url": "https://zenn.dev/kyonhuo/articles/80202b22e900c7",
@@ -1932,78 +1999,11 @@
           }
         ]
       }
-    },
-    {
-      "id": "ac0101f36ad82bf9132fd",
-      "url": "https://blog.google/products-and-platforms/platforms/android/gemini-intelligence-november-features-devices/",
-      "source": "Google AI",
-      "published_on": "2026-11-11",
-      "generated_at": "2026-11-11T05:51:03.414365+09:00",
-      "article_kind": "announcement",
-      "card": {
-        "title": "Gemini Intelligenceの新機能と対応端末の拡大",
-        "lead": "motorola signature 27やPixel 10シリーズへGemini Intelligenceが展開され、新しい機能が追加されます。",
-        "changed": "Gemini Intelligenceの新機能として、プロンプトでカスタムウィジェットを作れるCreate My Widgetなどが発表され、対応端末も拡大します。",
-        "example": "Create My Widgetを使って旅行のダッシュボードや月間支出トラッカーなどを自分でデザインできます。",
-        "caution": "Create My Widgetは今後数週間かけて順次ロールアウトされる予定です。",
-        "diagram": {
-          "layout": "steps",
-          "question": "プロンプトからカスタムウィジェットを作成して表示するまでの流れは？",
-          "nodes": [
-            "言葉で作成内容を指示する",
-            "Gmailやカレンダーの情報を取得する",
-            "ホーム画面にカスタムウィジェットを表示する"
-          ],
-          "result": "必要な情報がひと目でわかるオリジナルのウィジェットをホーム画面に配置できる"
-        },
-        "comments": [
-          {
-            "name": "パキちゃん",
-            "text": "motorola signature 27でも使えるようになるんだ！",
-            "reply_to": null
-          },
-          {
-            "name": "ねこ背",
-            "text": "プロンプトだけでカスタムウィジェット作れるってほんま？コードいらんねやな。",
-            "reply_to": 0
-          },
-          {
-            "name": "takumi",
-            "text": "ノーコードでホーム画面を最適化できるのはプロダクティビティ向上に直結するね。",
-            "reply_to": 1
-          },
-          {
-            "name": "タナカラボ",
-            "text": "Device Assistanceで端末の整理や設定の確認もお願いできるようになるみたいだよ。",
-            "reply_to": 2
-          },
-          {
-            "name": "パキちゃん",
-            "text": "Android Autoでの提案機能も便利そう！ピラティスの場所をすぐ送れたら最高じゃん。",
-            "reply_to": 3
-          },
-          {
-            "name": "ねこ背",
-            "text": "タスク自動化の対応地域に日本も入ってるやん。助かるわあ。",
-            "reply_to": 4
-          },
-          {
-            "name": "takumi",
-            "text": "Ramblerも対応端末が広がってリアルタイムでテキスト化できるのはシナジー高い。",
-            "reply_to": 5
-          },
-          {
-            "name": "タナカラボ",
-            "text": "順次ロールアウトされるみたいだから、手元に届くのをゆっくり待つとしよう。",
-            "reply_to": 6
-          }
-        ]
-      }
     }
   ],
   "addition_stats": {
-    "day": "2026-12-07",
-    "count": 3,
+    "day": "2026-12-08",
+    "count": 1,
     "complete": true
   }
 }
