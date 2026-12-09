@@ -1,9 +1,75 @@
 {
   "format": 1,
-  "checked_at": "2026-12-09T09:46:06.791135+09:00",
-  "updated_at": "2026-12-09T09:46:06.791135+09:00",
+  "checked_at": "2026-12-09T11:03:49.975451+09:00",
+  "updated_at": "2026-12-09T11:03:49.975451+09:00",
   "status": "ready",
   "entries": [
+    {
+      "id": "a0535feeffd64a3f0a52c",
+      "url": "https://aws.amazon.com/blogs/machine-learning/get-transcripts-in-seconds-with-the-new-amazon-transcribe-synchronous-api/",
+      "source": "AWS AI",
+      "published_on": "2026-12-09",
+      "generated_at": "2026-12-09T11:03:49.975451+09:00",
+      "article_kind": "announcement",
+      "card": {
+        "title": "Amazon Transcribeに数秒で文字起こしできる同期APIが登場",
+        "lead": "Amazon Transcribeに新しい同期APIが追加され、音声ファイルを1回のリクエストで送信して数秒で全文の文字起こしを取得できるようになりました。",
+        "changed": "Amazon Transcribeの同期APIでは、従来のバッチ処理やストリーミングと異なり、ジョブの開始やステータスのポーリング、接続の維持を行わずに1回のレスポンスで文字起こしを受け取れます。",
+        "example": "通話の録音セグメントをオンデマンドで文字起こしするエージェント支援ツール、メディアアプリのクリップ文字起こし、音声メモなどの対話型アプリで使えます。",
+        "caution": "音声の長さは0.5秒から1時間までで、入力サイズはインラインの場合は25MB、Amazon S3からは500MBまでとなります。",
+        "diagram": {
+          "layout": "compare",
+          "question": "文字起こし方式による違いは何ですか",
+          "nodes": [
+            "変更前：バッチ処理・ストリーミング",
+            "変更後：同期API（TranscribeAudio）"
+          ],
+          "result": "バッチはジョブ登録や待機が必要、ストリーミングは接続維持が必要だが、同期APIは1回のリクエスト送信で数秒後に文字起こしが得られる"
+        },
+        "comments": [
+          {
+            "name": "積読ペンギン",
+            "text": "ジョブの開始やステータスの確認をしなくても、1回のレスポンスで文字起こしが返ってくるようになったよ！",
+            "reply_to": null
+          },
+          {
+            "name": "タナカラボ",
+            "text": "1時間までの音声ファイルなら、ポーリング処理のコードを書かなくてよくなるから実装がシンプルになりそう。",
+            "reply_to": 0
+          },
+          {
+            "name": "takumi",
+            "text": "このスピード感なら、ユーザーを待たせないリアルタイム性の高いボイスアプリで強力なバリューを出せるな。",
+            "reply_to": 1
+          },
+          {
+            "name": "名無し",
+            "text": "1時間を超える音声ファイルや一括処理は、これまで通りバッチ処理を使う必要があるみたいやで。",
+            "reply_to": 2
+          },
+          {
+            "name": "タナカラボ",
+            "text": "音声メモや通話のオンデマンド文字起こしにはちょうど良さそうだね。",
+            "reply_to": 3
+          },
+          {
+            "name": "積読ペンギン",
+            "text": "カスタムボキャブラリーや個人情報の秘匿化といった機能も、1回のリクエストに含めて利用できるみたい。",
+            "reply_to": 4
+          },
+          {
+            "name": "名無し",
+            "text": "音源の長さやサイズに制限はあるんか？",
+            "reply_to": 5
+          },
+          {
+            "name": "takumi",
+            "text": "音声の長さは最大1時間、S3経由なら500MBまでのファイルに対応しているらしいぞ。",
+            "reply_to": 6
+          }
+        ]
+      }
+    },
     {
       "id": "a086798cdbde21af7f191",
       "url": "https://aws.amazon.com/blogs/machine-learning/odysseys-path-to-real-time-world-model-inference-on-amazon-ec2-p6-b200/",
@@ -1931,78 +1997,11 @@
           }
         ]
       }
-    },
-    {
-      "id": "a7eb26c45e4d2cf7ac4ce",
-      "url": "https://aws.amazon.com/blogs/machine-learning/deploy-frontier-ai-models-on-aws-trainium-with-sglang-neuron/",
-      "source": "AWS AI",
-      "published_on": "2026-11-13",
-      "generated_at": "2026-11-13T07:25:16.529284+09:00",
-      "article_kind": "announcement",
-      "card": {
-        "title": "AWS TrainiumでのSGLang-Neuron提供開始",
-        "lead": "SGLang-Neuronが一般公開され、AWS Deep Learning Containerから利用可能になった。",
-        "changed": "SGLang-Neuronを使うことで、AWS Trainium上でSGLangの同じインターフェースを使用してモデルのサービングや強化学習のロールアウト生成が行えるようになった。",
-        "example": "記事では、モデルサーバーへcurlコマンドで「空が青い理由を説明して」というチャット補完のリクエストを送る手順が示されている。",
-        "caution": "設定手順の詳細はSGLang-Neuronの入門ガイドを参照し、サポートされるモデルや機能はリポジトリのドキュメントを確認する必要がある。",
-        "diagram": {
-          "layout": "steps",
-          "question": "コンテナ起動からモデルサーバーの起動・リクエスト送信までの手順",
-          "nodes": [
-            "コンテナを起動する",
-            "SGLangモデルサーバーを起動する",
-            "モデルサーバーへリクエストを送信する"
-          ],
-          "result": "AWS Trainium上でSGLang-Neuronのモデルサーバーを動かして応答を得られる"
-        },
-        "comments": [
-          {
-            "name": "ドパガキ",
-            "text": "SGLang-Neuronが公開されてAWSで使えるようになったってことか。",
-            "reply_to": null
-          },
-          {
-            "name": "タナカラボ",
-            "text": "僕らはまずコンテナを起動して、手順に沿って動かすことになるね。",
-            "reply_to": 0
-          },
-          {
-            "name": "ねこ背",
-            "text": "うち、コンテナの起動コマンドを打つところから始めなかんのか。",
-            "reply_to": 1
-          },
-          {
-            "name": "takumi",
-            "text": "俺は、お馴染みのSGLangのワークフローをそのまま活かせる点が本質的だね。",
-            "reply_to": 0
-          },
-          {
-            "name": "ドパガキ",
-            "text": "サーバー起動のコマンドではモデルのパスとか色々指定するんだな。",
-            "reply_to": 3
-          },
-          {
-            "name": "タナカラボ",
-            "text": "そうだね、モデルパスや並列数などの設定を引数で渡して立ち上げる仕組みだ。",
-            "reply_to": 4
-          },
-          {
-            "name": "ねこ背",
-            "text": "設定項目は多いけど、使い慣れたインターフェースなら少しは安心やわ。",
-            "reply_to": 5
-          },
-          {
-            "name": "takumi",
-            "text": "エコシステム全体でのフィードバックを通じて、さらに機能が洗練されていくはずだ。",
-            "reply_to": 6
-          }
-        ]
-      }
     }
   ],
   "addition_stats": {
     "day": "2026-12-09",
-    "count": 1,
+    "count": 2,
     "complete": true
   }
 }
