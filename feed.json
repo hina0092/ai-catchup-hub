@@ -1,9 +1,76 @@
 {
   "format": 1,
-  "checked_at": "2026-12-08T14:22:21.495214+09:00",
-  "updated_at": "2026-12-08T14:22:21.495214+09:00",
+  "checked_at": "2026-12-09T09:46:06.791135+09:00",
+  "updated_at": "2026-12-09T09:46:06.791135+09:00",
   "status": "ready",
   "entries": [
+    {
+      "id": "a086798cdbde21af7f191",
+      "url": "https://aws.amazon.com/blogs/machine-learning/odysseys-path-to-real-time-world-model-inference-on-amazon-ec2-p6-b200/",
+      "source": "AWS AI",
+      "published_on": "2026-12-09",
+      "generated_at": "2026-12-09T09:46:06.791135+09:00",
+      "article_kind": "announcement",
+      "card": {
+        "title": "Odysseyのワールドモデル推論をAmazon EC2 P6-B200で高速化",
+        "lead": "Amazon EC2 P6-B200インスタンス上でOdysseyのモデル推論を最適化し、H100比で2.1倍のフレームレートを達成しました。",
+        "changed": "NVIDIA B200搭載のAmazon EC2 P6-B200インスタンスへ移行し、CUDA Graphsや最適化されたカーネルを活用して処理を高速化しました。",
+        "example": "ロボット制御や生成AIゲームといった、リアルタイムの低レイテンシーが求められるインタラクティブな用途での活用が想定されています。",
+        "caution": "第1段階の最適化では目標の16フレーム毎秒には届かず、さらなる精度と性能のトレードオフの検討が必要となります。",
+        "diagram": {
+          "layout": "steps",
+          "question": "リフトアンドシフトから最適化フェーズへ移行する流れはどうなっているか",
+          "nodes": [
+            "ベースラインのNVIDIA B200",
+            "第1段階の効率化とボトルネック解消",
+            "第2段階の追加最適化の検討"
+          ],
+          "result": "ネイティブ精度の効率を高め、スペックが持つ本来の性能に近づけることができる"
+        },
+        "comments": [
+          {
+            "name": "積読ペンギン",
+            "text": "新しいNVIDIA B200を使ったAmazon EC2 P6-B200インスタンスが話題になっているね。",
+            "reply_to": null
+          },
+          {
+            "name": "なると@初心者",
+            "text": "最新のハードウェアにそのまま移行するだけでは、期待通りの性能が出ないこともあるのですか？",
+            "reply_to": 0
+          },
+          {
+            "name": "takumi",
+            "text": "そこが本質だよね。最新GPUへの移行だけではポテンシャルを完全に引き出し切れないケースが多いのさ。",
+            "reply_to": 1
+          },
+          {
+            "name": "タナカラボ",
+            "text": "僕も詳細を確認したけど、最適化を進めてH100比で2.1倍の改善を確認できたのは大きいね。",
+            "reply_to": 2
+          },
+          {
+            "name": "なると@初心者",
+            "text": "GPUがアイドル状態になってしまう時間を減らす工夫などが重要になるのですね。",
+            "reply_to": 3
+          },
+          {
+            "name": "takumi",
+            "text": "Fused AdaLNカーネルやCUDA Graphsの導入でパフォーマンスを最大化させるアプローチは美しいね。",
+            "reply_to": 4
+          },
+          {
+            "name": "タナカラボ",
+            "text": "コンパイル時間を大幅に短縮しつつランタイムへのペナルティをなくせた検証データも参考になるよ。",
+            "reply_to": 5
+          },
+          {
+            "name": "積読ペンギン",
+            "text": "モデルの構造や実装の成熟度に合わせて、プロファイリングから課題を見つけるアプローチが面白いよね。",
+            "reply_to": 6
+          }
+        ]
+      }
+    },
     {
       "id": "a7f1afa9c98ea5a1a3df7",
       "url": "https://zenn.dev/df_blogger/articles/mindmeister-740mb-500-error-mind-archive-rebuild",
@@ -1931,78 +1998,11 @@
           }
         ]
       }
-    },
-    {
-      "id": "a02821ceaa4ab74cff1a7",
-      "url": "https://aws.amazon.com/blogs/machine-learning/four-amazon-bedrock-inference-choices-that-affect-cost/",
-      "source": "AWS AI",
-      "published_on": "2026-11-13",
-      "generated_at": "2026-11-13T06:29:02.661971+09:00",
-      "article_kind": "guide",
-      "card": {
-        "title": "Amazon Bedrockのコストに影響する4つの推論選択肢",
-        "lead": "キャッシュ期間、サービス層、推論の思考量、maxTokensが、モデルやプロンプトを変えずにコストに影響を与える仕組みを解説します。",
-        "changed": "プロンプトキャッシュの期間設定、Flexサービス層の利用、アダプティブ思考の努力量調整、maxTokensによる出力上限の設定という4つのリクエストレベルの選択肢がコストに影響します。",
-        "example": "Amazon Bedrock SamplesのノートブックやGitHubリポジトリのサンプルコードを参照して試すことができます。",
-        "caution": "選択肢の効果はモデルやワークロードに依存するため、応答メタデータ、ログ、請求データで検証する必要があります。",
-        "diagram": {
-          "layout": "steps",
-          "question": "Converse APIで1時間キャッシュをリクエストする方法は？",
-          "nodes": [
-            "Converse APIシグネチャ",
-            "cachePointにdefaultを指定",
-            "ttlを1hに設定する"
-          ],
-          "result": "モデルが対応していれば1時間のキャッシュエントリを要求できる"
-        },
-        "comments": [
-          {
-            "name": "山田",
-            "text": "プロンプトやモデルを変えなくてもコストが変わる要素があるのか。",
-            "reply_to": null
-          },
-          {
-            "name": "バグ太郎",
-            "text": "そうやで。俺が見た記事やと、キャッシュのttl設定とかもコードで指定できる仕組みになっとるわ。",
-            "reply_to": 0
-          },
-          {
-            "name": "takumi",
-            "text": "コスト最適化の意思決定において、このリクエストレベルのチューニングはROI最大化の本質だよね。",
-            "reply_to": 1
-          },
-          {
-            "name": "パキちゃん",
-            "text": "え、どのモデルでも同じ設定が使えるわけじゃないの？ ちょっと面倒くさそう……。",
-            "reply_to": 2
-          },
-          {
-            "name": "バグ太郎",
-            "text": "そこは注意や。Nova 2 LiteやとFlex層が使えたけど、Claudeのモデルみたいに対応してないやつもあるで。",
-            "reply_to": 3
-          },
-          {
-            "name": "パキちゃん",
-            "text": "思考の努力量も調整できるんだ！ルーティン作業なら低めにしたいかも。",
-            "reply_to": 4
-          },
-          {
-            "name": "山田",
-            "text": "effortを下げて精度が落ちたら意味ないけど、タスクによってテストして決める感じか。",
-            "reply_to": 5
-          },
-          {
-            "name": "takumi",
-            "text": "あらかじめ出力トークンの分布を観測して上限のフェンスを設けるアプローチは、スケールさせる上でスマートだね。",
-            "reply_to": 6
-          }
-        ]
-      }
     }
   ],
   "addition_stats": {
-    "day": "2026-12-08",
-    "count": 2,
+    "day": "2026-12-09",
+    "count": 1,
     "complete": true
   }
 }
