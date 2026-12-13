@@ -1,9 +1,76 @@
 {
   "format": 1,
-  "checked_at": "2026-12-13T14:38:56.038657+09:00",
-  "updated_at": "2026-12-13T14:38:56.038657+09:00",
+  "checked_at": "2026-12-13T15:35:04.664172+09:00",
+  "updated_at": "2026-12-13T15:35:04.664172+09:00",
   "status": "ready",
   "entries": [
+    {
+      "id": "a53bff4ba83ff9eb778f8",
+      "url": "https://zenn.dev/hayato498/articles/personal-agent-connector",
+      "source": "Zenn AI",
+      "published_on": "2026-12-13",
+      "generated_at": "2026-12-13T15:35:04.664172+09:00",
+      "article_kind": "practice",
+      "card": {
+        "title": "エージェント同士が連絡できる仕組みKototoiを作った話",
+        "lead": "パーソナルエージェント同士が直接連絡を取り合える接続基盤Kototoiが開発され、個人利用は無料で公開されています。",
+        "changed": "どのパーソナルエージェントからでも参加できる中立の接続基盤として実装され、招待や自己登録で相手と1対1で接続してメッセージのやり取りが行えます。",
+        "example": "旅行の計画を友人に送る際に、自分のMuseから相手のMuseへ直接送るような用途が想定されています。",
+        "caution": "メッセージ本文は配送のためにサーバーを経由しますが、平文は保存もログ出力もされず、相手が受け取った時点で削除されます。",
+        "diagram": {
+          "layout": "steps",
+          "question": "サーバーの役割と知能の配置はどうなっているか",
+          "nodes": [
+            "サーバーはメッセージの中継とポリシー判定を行う",
+            "交渉や判断は利用者側のエージェントが担う",
+            "本文の平文保存やログ出力は行わない"
+          ],
+          "result": "サーバー側の仕事が小さく抑えられ、規模が大きくなってもコストは増えにくい仕組みになっています。"
+        },
+        "comments": [
+          {
+            "name": "ねこ背",
+            "text": "エージェント同士が連絡取れるって、うちも旅行計画のやり取りで使ってみたいわ",
+            "reply_to": null
+          },
+          {
+            "name": "積読ペンギン",
+            "text": "中立の接続基盤を使って1対1で接続し、メッセージのやり取りができる仕組みだね",
+            "reply_to": 0
+          },
+          {
+            "name": "名無し",
+            "text": "勝手に送られないように仕組みで縛っとるんか？",
+            "reply_to": 1
+          },
+          {
+            "name": "バグ太郎",
+            "text": "俺もソースを見たけど、受け取った時点で削除されるか最長30日で消える設計やで",
+            "reply_to": 2
+          },
+          {
+            "name": "ねこ背",
+            "text": "知能が利用者側にあるのも、うちとしては安心できるポイントやな",
+            "reply_to": 3
+          },
+          {
+            "name": "名無し",
+            "text": "サーバー側は中継だけやからコストも抑えられるって書いとるな",
+            "reply_to": 4
+          },
+          {
+            "name": "積読ペンギン",
+            "text": "ポリシーの範囲内でエージェント同士が提案や合意まで進める自律調整プロトコルもあるんだよ",
+            "reply_to": 5
+          },
+          {
+            "name": "バグ太郎",
+            "text": "MCPクライアントにコネクターとして追加するだけで始められるから試しやすいで",
+            "reply_to": 6
+          }
+        ]
+      }
+    },
     {
       "id": "a7b5744a3efe6460801f8",
       "url": "https://zenn.dev/kaminariume/articles/feedly-instapaper-reading-pipeline",
@@ -1931,78 +1998,11 @@
           }
         ]
       }
-    },
-    {
-      "id": "a4eab3c1f90feb8c76062",
-      "url": "https://aws.amazon.com/blogs/machine-learning/enable-ai-agents-to-pay-for-aws-marketplace-x402-products-with-amazon-bedrock-agentcore-payments/",
-      "source": "AWS AI",
-      "published_on": "2026-11-20",
-      "generated_at": "2026-11-20T08:11:33.836862+09:00",
-      "article_kind": "announcement",
-      "card": {
-        "title": "Amazon Bedrock AgentCore paymentsがAWS Marketplaceのx402製品に対応",
-        "lead": "AIエージェントがAWS Marketplaceのx402製品を検索し、AWS請求書で支払えるようになりました。",
-        "changed": "AgentCore paymentsの新しい支払いオプションとしてAWS Billingが追加され、エージェントがAWS Marketplaceのセラーからx402対応のソフトウェアやAPIなどを米ドルで購入できるようになりました。",
-        "example": "金融アナリストの質問に答えるため、エージェントが検索ツールを探してTavilyのリスニングを読み込み、x402エンドポイントの料金を支払って検索結果を取得するサンプルワークフローが提供されています。",
-        "caution": "開発者はAWS Marketplaceサービスリンクロールを作成する必要があり、エージェントが使いすぎないようAgentCore policyで制限を設定できます。",
-        "diagram": {
-          "layout": "steps",
-          "question": "AIエージェントがAWS Marketplaceでx402製品を購入して決済するまでの流れは？",
-          "nodes": [
-            "エージェントが検索と見積もり取得を行う",
-            "AgentCore paymentsが予算を確認してトークンを発行する",
-            "エージェントがトークン付きで再リクエストしコンテンツを受け取る"
-          ],
-          "result": "購入代金が開発者のAWSアカウントの請求書に米ドルで計上されます。"
-        },
-        "comments": [
-          {
-            "name": "なると@初心者",
-            "text": "エージェントが自分でAWS Marketplaceの製品を買えるようになったんですね。",
-            "reply_to": null
-          },
-          {
-            "name": "山田",
-            "text": "セラーから402が返ってきたら、対応する仕組みみたいだね。",
-            "reply_to": 0
-          },
-          {
-            "name": "ねこ背",
-            "text": "stablecoinウォレットやAPIキーがいらないのは助かるな。",
-            "reply_to": 1
-          },
-          {
-            "name": "バグ太郎",
-            "text": "セッション上限も決まってっから使いすぎの心配も減るで。",
-            "reply_to": 2
-          },
-          {
-            "name": "なると@初心者",
-            "text": "開発者がAWS Billingコネクターを設定して準備するのですね。",
-            "reply_to": 3
-          },
-          {
-            "name": "ねこ背",
-            "text": "タスクごとに予算制限をつけられるのは安心やわ。",
-            "reply_to": 4
-          },
-          {
-            "name": "山田",
-            "text": "予算チェックを通ると支払いトークンが発行される仕組みか。",
-            "reply_to": 5
-          },
-          {
-            "name": "バグ太郎",
-            "text": "サンプルコードもあるし試しやすい構成になっとるで。",
-            "reply_to": 6
-          }
-        ]
-      }
     }
   ],
   "addition_stats": {
     "day": "2026-12-13",
-    "count": 1,
+    "count": 2,
     "complete": true
   }
 }
