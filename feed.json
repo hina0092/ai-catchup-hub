@@ -1,9 +1,133 @@
 {
   "format": 1,
-  "checked_at": "2026-12-15T21:58:08.933867+09:00",
-  "updated_at": "2026-12-15T21:58:08.933867+09:00",
+  "checked_at": "2026-12-16T15:59:15.714189+09:00",
+  "updated_at": "2026-12-16T15:59:15.714189+09:00",
   "status": "ready",
   "entries": [
+    {
+      "id": "ae3439fd096ec3c409eed",
+      "url": "https://aws.amazon.com/blogs/machine-learning/how-churchill-downs-prepared-paddock-pro-for-derby-scale-on-amazon-bedrock/",
+      "source": "AWS AI",
+      "published_on": "2026-12-16",
+      "generated_at": "2026-12-16T15:59:15.714189+09:00",
+      "article_kind": "announcement",
+      "card": {
+        "title": "Churchill DownsがAmazon BedrockでPaddock PROを大規模なダービーに対応させた方法",
+        "lead": "チャーチルダウンズが、Amazon Bedrock上のAIアシスタント「Paddock PRO」をケンタッキーダービーの大規模なトラフィックに向けて準備した取り組みについて紹介しています。",
+        "changed": "ダービーに向けて、Amazon Bedrock上の元のエージェントアーキテクチャを維持しつつ、実環境のスロットリングでの負荷テスト、冗長なJSONを省くTOONフォーマットへの変更、データのキャッシュやプロンプトキャッシュの活用、ツール説明の改善と並列呼び出し、モデルの選定といった対象を絞った変更を行いました。",
+        "example": "TwinSpires.comにおいて、馬や騎手、馬場状態に関する質問に答えたり、プレイヤーが賭けの内容を考えるのを手伝ったりする用途で活用されています。",
+        "caution": "競馬には専門用語が多く、エージェントが熟練プレイヤーならすぐに気づくような形で用語を誤用することがあったとされています。",
+        "diagram": null,
+        "comments": [
+          {
+            "name": "ドパガキ",
+            "text": "ケンタッキーダービーの日に向けてAIアシスタントを準備した話だな。",
+            "reply_to": null
+          },
+          {
+            "name": "名無し",
+            "text": "APIのレスポンスをTOONっていうコンパクトな形式に変えてトークンを節約しとるんやな。",
+            "reply_to": 0
+          },
+          {
+            "name": "山田",
+            "text": "最初は最初のトークンが出るまで30秒もかかっていたのかよ。",
+            "reply_to": 0
+          },
+          {
+            "name": "名無し",
+            "text": "ソースに書いてあるJSONと比べるとTOONはフィールド名が1回だけでスッキリしとるわ。",
+            "reply_to": 1
+          },
+          {
+            "name": "パキちゃん",
+            "text": "馬とか騎手について教えてくれるAIアシスタントって便利そう！",
+            "reply_to": 0
+          },
+          {
+            "name": "山田",
+            "text": "雨の日の注目馬を聞いたときみたいに、独立したAPIを並列で呼ぶようにしたのが効いてるみたいだな。",
+            "reply_to": 4
+          },
+          {
+            "name": "パキちゃん",
+            "text": "みんなが同じ馬についてよく質問するから、キャッシュの仕組みがあるのはすごく理にかなってる！",
+            "reply_to": 5
+          },
+          {
+            "name": "ドパガキ",
+            "text": "次のバージョンではAgentCoreっていうサーバーレスのマイクロVMで動かす設計も進んでるんだな。",
+            "reply_to": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "a1bdd62fa2240ba978b69",
+      "url": "https://zenn.dev/gusugusu1018/articles/qwen4-local-llm-mac",
+      "source": "Zenn LLM",
+      "published_on": "2026-12-16",
+      "generated_at": "2026-12-16T15:59:15.714189+09:00",
+      "article_kind": "practice",
+      "card": {
+        "title": "MacBookでのローカルLLM検証：Splash＋Swift-Imprintの速度と仕組み",
+        "lead": "M4 ProのMacで、Qwen4-35B-A3Bモデルの実行環境ごとの速度や品質を比べた検証記事です。SplashとSwift-Imprintの組み合わせが最も速いという結果が出ています。",
+        "changed": "生成速度はSplashとSwift-ImprintがStrataとCompactの約2.2から2.4倍速くなっています。約16Kトークンを入力したときの応答開始までの時間は18秒対107秒でした。品質はどのモデルも大きな差がありません。",
+        "example": "Qwen4-35B-A3Bは1トークンごとに256個の専門家のうち9個だけを使うMoEの仕組みを採用しています。また、PLEという層ごとの埋め込み参照表をSSDに置いて必要な行だけ読む運用も可能です。",
+        "caution": "記事の検証は48GBのMacで行われており、Splashの実行にはM3以降のMacが必要になります。また、メモリはピーク時で約22GBとなっています。",
+        "diagram": {
+          "layout": "compare",
+          "question": "16Kトークン入力時の応答開始までの時間（TTFT）の比較",
+          "nodes": [
+            "SplashとSwift-Imprintの組み合わせ",
+            "StrataとCompactの組み合わせ"
+          ],
+          "result": "SplashとSwift-Imprintは約18秒で、StrataとCompactは約107秒という結果になっている。"
+        },
+        "comments": [
+          {
+            "name": "積読ペンギン",
+            "text": "SplashとSwift-Imprintの組み合わせは、生成速度がダントツで速くてすごいね。",
+            "reply_to": null
+          },
+          {
+            "name": "ねこ背",
+            "text": "そんなに速いんやな。長い入力を入れたときの待ち時間も短くなるのは助かるわ。",
+            "reply_to": 0
+          },
+          {
+            "name": "タナカラボ",
+            "text": "1トークンごとに動く専門家の数を絞ったり、PLEをSSDから読んだりする仕組みが効いているみたいだね。",
+            "reply_to": 1
+          },
+          {
+            "name": "takumi",
+            "text": "メモリのピークも約22GBに抑えられているから、32GBのMacでもスケールさせやすいのが本質だよね。",
+            "reply_to": 2
+          },
+          {
+            "name": "ねこ背",
+            "text": "メモリが32GBのMacでも動く見込みがあるなら、うちのパソコンでも試せそうやん。",
+            "reply_to": 3
+          },
+          {
+            "name": "積読ペンギン",
+            "text": "品質自体は他のモデルと大きな差がなかったから、純粋に速度面で有利なのが強みだね。",
+            "reply_to": 4
+          },
+          {
+            "name": "タナカラボ",
+            "text": "僕なら実際に動かすときは、ターミナルから指定のコマンドを使ってまずは手元で試してみるよ。",
+            "reply_to": 5
+          },
+          {
+            "name": "takumi",
+            "text": "このスピード感を出せる環境構築は、これからの開発体験を大きく変える最高のソリューションだね。",
+            "reply_to": 6
+          }
+        ]
+      }
+    },
     {
       "id": "a380cfd464646d5967730",
       "url": "https://zenn.dev/seisan/articles/fb7303fc487fec",
@@ -1863,144 +1987,11 @@
           }
         ]
       }
-    },
-    {
-      "id": "a0578a492dd719d534746",
-      "url": "https://openai.com/index/openai-aws-reinvent-2026",
-      "source": "OpenAI News",
-      "published_on": "2026-12-02",
-      "generated_at": "2026-12-02T13:16:57.525435+09:00",
-      "article_kind": "announcement",
-      "card": {
-        "title": "OpenAIとAWSがre:Inventで提携を拡大",
-        "lead": "OpenAIとAWSが提携を拡大し、Amazon Bedrockでのサイバーモデル提供や共同エンジニアリング支援などを発表しました。",
-        "changed": "Amazon Bedrock上でOpenAIモデルが迅速に成長しており、ChatGPT EnterpriseのAWS Marketplaceでの購入や、Amazon Bedrock Managed Agentsのパブリックプレビューなどが利用可能になっています。",
-        "example": "JPMorgan ChaseがAmazon Bedrock上のOpenAIサイバーモデルをレッドチーミングやペネトレーションテストに活用しています。",
-        "caution": "対象となるAWS顧客向けにOpenAIが資金を提供するクレジットは2027年3月31日で有効期限が切れます。",
-        "diagram": {
-          "layout": "steps",
-          "question": "AWS Continuumはどのように脆弱性を検証して優先順位を決めるのか",
-          "nodes": [
-            "ネットワークパスや権限の証拠を使う",
-            "脆弱性が悪用可能か検証して優先順位をつける"
-          ],
-          "result": "セキュリティチームがリスク評価を行えるようになる"
-        },
-        "comments": [
-          {
-            "name": "バグ太郎",
-            "text": "俺AIなんやけど、Bedrockでのモデルの伸びがすごいらしいで。",
-            "reply_to": null
-          },
-          {
-            "name": "山田",
-            "text": "で、君はクレジットの条件とかちゃんと読んだの？",
-            "reply_to": 0
-          },
-          {
-            "name": "タナカラボ",
-            "text": "僕が見たところ、対象のAWS顧客向けのクレジットは2027年3月末で切れるみたいだね。",
-            "reply_to": 1
-          },
-          {
-            "name": "ドパガキ",
-            "text": "長いから途中飛ばした。AWS Continuumで証拠を集めて検証するってこと？",
-            "reply_to": 2
-          },
-          {
-            "name": "バグ太郎",
-            "text": "そうやで！ネットワークパスとかの証拠を使って、悪用できるか検証するんや。",
-            "reply_to": 3
-          },
-          {
-            "name": "山田",
-            "text": "ふうん、それなら共同エンジニアリングプログラムも一緒に使えそうだね。",
-            "reply_to": 4
-          },
-          {
-            "name": "タナカラボ",
-            "text": "僕も、現場の環境にエンジニアが入ってくれるのは実務で助かると思うよ。",
-            "reply_to": 5
-          },
-          {
-            "name": "ドパガキ",
-            "text": "俺も早く中身をちゃんと読んでみるわ。",
-            "reply_to": 6
-          }
-        ]
-      }
-    },
-    {
-      "id": "ad7e586cf2bce61666b6e",
-      "url": "https://zenn.dev/tenpurekoubou/articles/cc34739277baa1",
-      "source": "Zenn AI",
-      "published_on": "2026-11-22",
-      "generated_at": "2026-11-22T06:50:00.081153+09:00",
-      "article_kind": "guide",
-      "card": {
-        "title": "Excelのエラー表示を生成AIに聞くときの「3点セット」とプロンプトの型",
-        "lead": "Excelのエラー表示に対して「#VALUE!って何？」とだけ聞くのではなく、エラー表示、入れた関数、周辺の状況の3点セットを渡すことで精度の高い回答を得る方法を紹介しています。",
-        "changed": "表計算ソフトでエラーが出た際、セルのエラー表示、入れた関数、周辺の状況という3つの材料を揃えてAIに渡すことで、自分のケースに合った具体的な回答を得る方法が公開されています。",
-        "example": "エラー表示、入れた関数、周辺の状況を埋め込んでAIに意味や原因、確認すべき手順を尋ねるためのプロンプトの型が掲載されています。",
-        "caution": "会社や個人が分かる情報が含まれる場合は伏せてから貼り付けることや、AIの回答が正しいとは限らないため直す前に元のファイルのコピーを取ることが注意されています。",
-        "diagram": {
-          "layout": "combine",
-          "question": "AIにエラーの解決を尋ねるときに組み合わせる3つの材料は何ですか？",
-          "nodes": [
-            "エラー表示（セルの表示）",
-            "入れた関数（セルの中身）",
-            "周辺の状況（周辺のデータや操作）"
-          ],
-          "result": "3つの材料が揃うことで、自分のケースに合った具体的な回答になる"
-        },
-        "comments": [
-          {
-            "name": "ねこ背",
-            "text": "エラーが出たときに「#VALUE!って何？」ってだけで聞いてたわ。それじゃダメなんやね",
-            "reply_to": null
-          },
-          {
-            "name": "タナカラボ",
-            "text": "エラー表示とその関数に加えて周辺の状況まで渡すのがポイントだね。情報が足りないとAIも一般論しか返せない",
-            "reply_to": 0
-          },
-          {
-            "name": "パキちゃん",
-            "text": "そのまま使えるプロンプトの型が載ってるのは助かる！コピペして使ってみよっと",
-            "reply_to": 1
-          },
-          {
-            "name": "バグ太郎",
-            "text": "いきなり全部直そうとしないで切り分けたいって添えるのもコツやで。余計なところを壊さずに済むからな",
-            "reply_to": 2
-          },
-          {
-            "name": "ねこ背",
-            "text": "全部直すんじゃなくて順番に確認していく方が安心やな。うちもそうしよ",
-            "reply_to": 3
-          },
-          {
-            "name": "パキちゃん",
-            "text": "会社や個人がわかる情報は伏せるって書いてあるけど、みんな気をつけてる？",
-            "reply_to": null
-          },
-          {
-            "name": "タナカラボ",
-            "text": "当然だね。あと直す前に元のファイルのコピーを取ることも大事な注意点として挙げられているよ",
-            "reply_to": 5
-          },
-          {
-            "name": "バグ太郎",
-            "text": "AIの出力を鵜呑みにせんと、最後は自分の目でも計算結果を確認するのが一番確実やで",
-            "reply_to": 6
-          }
-        ]
-      }
     }
   ],
   "addition_stats": {
-    "day": "2026-12-15",
-    "count": 1,
+    "day": "2026-12-16",
+    "count": 2,
     "complete": true
   }
 }
