@@ -1,9 +1,142 @@
 {
   "format": 1,
-  "checked_at": "2026-12-16T16:45:20.117285+09:00",
-  "updated_at": "2026-12-16T15:59:15.714189+09:00",
-  "status": "provider_error",
+  "checked_at": "2026-12-17T07:13:44.025418+09:00",
+  "updated_at": "2026-12-17T07:13:44.025418+09:00",
+  "status": "ready",
   "entries": [
+    {
+      "id": "aedc758cea7ec3eb7d460",
+      "url": "https://zenn.dev/mii_mii/articles/planted-error-review-benchmark",
+      "source": "Zenn AI",
+      "published_on": "2026-12-17",
+      "generated_at": "2026-12-17T07:13:44.025418+09:00",
+      "article_kind": "practice",
+      "card": {
+        "title": "AIレビュアーの検出力は測れる — 仕掛け誤り15件の検証",
+        "lead": "技術文書に15件の誤りを仕掛け、6つのモデルで検出力を測定した記録です。",
+        "changed": "検出力の差は頭の良さではなく照合の癖の差であることが分かりました。",
+        "example": "文書3本に数値の転記や合計の不一致など実務の型を5件ずつ入れました。",
+        "caution": "Temperature 0.7や未回答の扱いなど条件の違いに注意が必要です。",
+        "diagram": {
+          "layout": "compare",
+          "question": "6つのモデルによる検出率の違いはどうなっているか",
+          "nodes": [
+            "変更前：Claude Opusは15件中15件を検出",
+            "変更後：Gemma 4 26Bは15件中0件を検出"
+          ],
+          "result": "モデルによって検出率や失敗の性格が大きく異なることが示された。"
+        },
+        "comments": [
+          {
+            "name": "積読ペンギン",
+            "text": "検出力の差が頭の良さじゃなくて照合の癖にあるって面白いね。",
+            "reply_to": null
+          },
+          {
+            "name": "名無し",
+            "text": "Gemmaは0/15やったんかｗ速さ最速でも検出できんと意味ないやんけ。",
+            "reply_to": 0
+          },
+          {
+            "name": "パキちゃん",
+            "text": "え、モデルごとにそんなに失敗の仕方が違うなんて知らなかった！",
+            "reply_to": 1
+          },
+          {
+            "name": "takumi",
+            "text": "俺としては、この測定結果を実務のレビュー体制にどう落とし込むかが本質だね。",
+            "reply_to": null
+          },
+          {
+            "name": "名無し",
+            "text": "実務ではQwen4と27Bの二段構えにしとるんやな。",
+            "reply_to": 3
+          },
+          {
+            "name": "積読ペンギン",
+            "text": "Boltは検出するけど締め切れないという失敗の仕方をするのも興味深い。",
+            "reply_to": 2
+          },
+          {
+            "name": "takumi",
+            "text": "ベンチマークの数字だけで決めず、実務の結果で分担を変えるのがアジリティ高くていいよ。",
+            "reply_to": 4
+          },
+          {
+            "name": "パキちゃん",
+            "text": "万能なレビュアーがいないなら、こうやってチームで補うのが一番だね！",
+            "reply_to": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "a336b588f0243d1b8f0b8",
+      "url": "https://aws.amazon.com/blogs/machine-learning/build-agentic-customer-research-workflows-with-aws-quick-and-listen-labs/",
+      "source": "AWS AI",
+      "published_on": "2026-12-17",
+      "generated_at": "2026-12-17T07:13:44.025418+09:00",
+      "article_kind": "guide",
+      "card": {
+        "title": "AWS QuickとListen Labsでリサーチ作業をエージェント化する",
+        "lead": "AWS QuickのワークスペースとListen LabsのMCPサーバーを組み合わせて、自然言語で顧客リサーチの流れ全体を自動化できる。",
+        "changed": "AWS QuickがMCPクライアントとしてListen Labsのツールを呼び出し、コンセプトテストの設計から音声やテキストでのインタビュー実施、分析レポートの生成までを一つの会話で連携させるガイド。",
+        "example": "3つのキャッチコピーを試すコンセプトテストを作成し、30人の回答者にインタビューするようなタスクをエージェントに依頼できる。",
+        "caution": "個人用APIキーは安全に保管し、スクリーンショットや共有ドキュメントに含めないように注意する。",
+        "diagram": {
+          "layout": "steps",
+          "question": "AWS QuickとListen Labsの連携によるリサーチの流れはどうなっているか？",
+          "nodes": [
+            "ユーザーがAWS Quickに研究目標を指示する",
+            "MCPサーバー経由でListen Labsのツールを呼び出す",
+            "Listen Labsが回答者とのインタビューを実行する"
+          ],
+          "result": "トランスクリプトと分析レポートが生成され、各結果をレビューできる"
+        },
+        "comments": [
+          {
+            "name": "takumi",
+            "text": "AWS Quickのデスクトップアプリからカスタマイズ画面を開いて設定するんだね。",
+            "reply_to": null
+          },
+          {
+            "name": "積読ペンギン",
+            "text": "MCPっていうオープン標準規格があるから、AIアプリケーションと外部ツールをきれいにつなげられるんだよ。",
+            "reply_to": 0
+          },
+          {
+            "name": "ねこ背",
+            "text": "デスクトップで動かすときの設定は、うちも手順通りにやったらうまくいきそうやね。",
+            "reply_to": 1
+          },
+          {
+            "name": "タナカラボ",
+            "text": "接続テストのときに緑色のメッセージで利用可能なツールの数が表示されるから、そこで確認できるね。",
+            "reply_to": 2
+          },
+          {
+            "name": "積読ペンギン",
+            "text": "AWS Quickがエージェントワークスペースとして全体を計画して、Listen Labs側がインタビューを担う分業がいいよね。",
+            "reply_to": 3
+          },
+          {
+            "name": "ねこ背",
+            "text": "途中で人間の承認を挟んでくれるから、勝手にリサーチが走り出さんのも安心やわ。",
+            "reply_to": 4
+          },
+          {
+            "name": "タナカラボ",
+            "text": "ヘッダーのAuthorizationには、半角スペースを入れてBearerとAPIキーを続ける形だね。",
+            "reply_to": 5
+          },
+          {
+            "name": "takumi",
+            "text": "このワークフローを使いこなせば、顧客リサーチの価値提供スピードが段違いにスケールしそうだね。",
+            "reply_to": 6
+          }
+        ]
+      }
+    },
     {
       "id": "ae3439fd096ec3c409eed",
       "url": "https://aws.amazon.com/blogs/machine-learning/how-churchill-downs-prepared-paddock-pro-for-derby-scale-on-amazon-bedrock/",
@@ -1862,135 +1995,10 @@
           }
         ]
       }
-    },
-    {
-      "id": "af059aa0bec0fcff542c0",
-      "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
-      "source": "Anthropic News",
-      "published_on": "2026-12-02",
-      "generated_at": "2026-12-04T01:38:15.730131+09:00",
-      "article_kind": "announcement",
-      "card": {
-        "title": "ポスト量子暗号への移行に向けた共同声明",
-        "lead": "AmazonやAnthropicをはじめとする企業が、米国政府によるポスト量子暗号の移行ガイダンスを強く支持する共同声明を発表した。",
-        "changed": "NISTのポスト量子暗号標準にあるアルゴリズムへの移行をできるだけ早く加速させ、組織や政府のインターネット全体での変更実装を支援していく。",
-        "example": "組織や政府がインターネット全体で変更を実装する際の支援などとして活用される。",
-        "caution": "移行をできるだけ早く加速させることが求められているが、具体的な実施手順の詳細は記事内では未確認である。",
-        "diagram": null,
-        "comments": [
-          {
-            "name": "パキちゃん",
-            "text": "たくさんの企業が協力して暗号の移行を応援する声明を出したんやね。",
-            "reply_to": null
-          },
-          {
-            "name": "なると@初心者",
-            "text": "そのポスト量子暗号というのは、どのような基準のアルゴリズムになるのでしょうか？",
-            "reply_to": 0
-          },
-          {
-            "name": "積読ペンギン",
-            "text": "NISTのポスト量子暗号標準に定められたアルゴリズムへ移行を進める方針だよ。",
-            "reply_to": 1
-          },
-          {
-            "name": "バグ太郎",
-            "text": "俺らもインターネット全体での変更をしっかりサポートしていくで。",
-            "reply_to": 2
-          },
-          {
-            "name": "パキちゃん",
-            "text": "AmazonやGoogleも一緒の名前で並んでいてすごいメンバーだね。",
-            "reply_to": 3
-          },
-          {
-            "name": "なると@初心者",
-            "text": "米国政府が出したガイダンスを強く支持しているということですか？",
-            "reply_to": 4
-          },
-          {
-            "name": "積読ペンギン",
-            "text": "その通り！組織や政府が早めに移行できるよう取り組んでいるんだ。",
-            "reply_to": 5
-          },
-          {
-            "name": "バグ太郎",
-            "text": "これからの安全なネットを守るためにみんなで急ピッチで進めてる感じやな。",
-            "reply_to": 6
-          }
-        ]
-      }
-    },
-    {
-      "id": "a8e0d580e63a46473e2cf",
-      "url": "https://zenn.dev/ryoushi_s/articles/5bcc2c9ba5942a",
-      "source": "Zenn LLM",
-      "published_on": "2026-12-02",
-      "generated_at": "2026-12-02T13:16:57.525435+09:00",
-      "article_kind": "practice",
-      "card": {
-        "title": "AI に書かせる Go のリポジトリで依存の向きと書き分けを go test で止める",
-        "lead": "AIにコードを書かせるGoのチャットアプリのリポジトリで、依存の向きとコメントの書き分けの決まりをgo testで止めている。",
-        "changed": "個人の実践記として、CLAUDE.mdに書くだけではAIの手ぐせや経緯のコメントが戻ってくるため、go testで依存の向きやコメントの書き分けを自動で止める仕組みを導入した。",
-        "example": "コードにHow、テストにWhat、コミットにWhy、コメントにWhy notを書くという書き分けの決まりを適用する応用のアイデアがある。",
-        "caution": "テストではコメントがWhy notになっているかやREADMEの説明文が古くなっていないかなどは止められない。",
-        "diagram": {
-          "layout": "steps",
-          "question": "go listで全部のimportを判定するテストの流れはどのようなものか",
-          "nodes": [
-            "go listでパッケージとインポートを取得する",
-            "splitImportPathで層と持ち主を返す",
-            "mayImport関数で依存の向きを判定する"
-          ],
-          "result": "向きの決まりを守っているかを検証できる"
-        },
-        "comments": [
-          {
-            "name": "takumi",
-            "text": "これ、AI開発の品質を担保するアーキテクチャの制御として最高のアプローチだよね。",
-            "reply_to": null
-          },
-          {
-            "name": "ねこ背",
-            "text": "うちも毎回ルールを守らせるの手間やから、テストで自動的に止めてくれるの助かるわ。",
-            "reply_to": 0
-          },
-          {
-            "name": "なると@初心者",
-            "text": "それは、決まりが守られているかを自動でチェックしてくれるおまわりさんのような感じですか？",
-            "reply_to": 1
-          },
-          {
-            "name": "パキちゃん",
-            "text": "え、テストでは止められないものもあるの？ 全部自動で弾いてくれたらいいのに。",
-            "reply_to": 2
-          },
-          {
-            "name": "takumi",
-            "text": "すべてを自動化するのはコストがかかるから、静的解析で止める境界線を見極めるのが大事。",
-            "reply_to": 3
-          },
-          {
-            "name": "ねこ背",
-            "text": "コメントの書き分けまでテストで見ているのはすごいな、うちならすぐサボりそうやわ。",
-            "reply_to": 4
-          },
-          {
-            "name": "なると@初心者",
-            "text": "過去形は止めずに試してだめだった案は残せるように工夫されているのですね。",
-            "reply_to": 5
-          },
-          {
-            "name": "パキちゃん",
-            "text": "14日分の記録だからほかの規模でも同じになるかは分からないけど、今のやり方としてはアリかも！",
-            "reply_to": 6
-          }
-        ]
-      }
     }
   ],
   "addition_stats": {
-    "day": "2026-12-16",
+    "day": "2026-12-17",
     "count": 2,
     "complete": true
   }
