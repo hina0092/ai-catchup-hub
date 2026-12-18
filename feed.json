@@ -1,8 +1,8 @@
 {
   "format": 1,
-  "checked_at": "2026-12-18T05:43:22.273562+09:00",
+  "checked_at": "2026-12-19T03:57:55.959873+09:00",
   "updated_at": "2026-12-18T04:03:04.943197+09:00",
-  "status": "invalid_outputs",
+  "status": "provider_error",
   "entries": [
     {
       "id": "ad2eb3aab2a0fb08feb6f",
@@ -1999,8 +1999,8 @@
     }
   ],
   "addition_stats": {
-    "day": "2026-12-18",
-    "count": 2,
+    "day": "2026-12-19",
+    "count": 0,
     "complete": true
   }
 }
