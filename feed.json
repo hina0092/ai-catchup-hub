@@ -1,9 +1,76 @@
 {
   "format": 1,
-  "checked_at": "2026-12-19T03:57:55.959873+09:00",
-  "updated_at": "2026-12-18T04:03:04.943197+09:00",
-  "status": "provider_error",
+  "checked_at": "2026-12-19T05:45:04.474925+09:00",
+  "updated_at": "2026-12-19T05:45:04.474925+09:00",
+  "status": "ready",
   "entries": [
+    {
+      "id": "adcd3a2af1c52b163dcda",
+      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/",
+      "source": "AWS AI",
+      "published_on": "2026-12-19",
+      "generated_at": "2026-12-19T05:45:04.474925+09:00",
+      "article_kind": "announcement",
+      "card": {
+        "title": "Amazon BedrockでGLM 5.4が利用可能に",
+        "lead": "Z.aiの最新フラグシップモデル「GLM 5.4」がAmazon Bedrockで提供開始されました。コーディングやマルチステップ推論に強みを持つモデルです。",
+        "changed": "ループトランスフォーマーアーキテクチャを採用し、28層のブロックを2回通すことで重みを増やさずに2回目のパスで結果を洗練させます。さらに、GLM 5.3では非対応だった画像とビデオの入力にも対応しました。",
+        "example": "OpenCodeなどのオープンソースのコーディングエージェントに接続し、プロジェクト内でファイルを編集したりコマンドを実行したりする用途で活用できます。",
+        "caution": "Amazon Bedrockのデータセキュリティモデルや、リージョンごとの利用条件、モデル特有の検出機能を確認して利用する必要があります。",
+        "diagram": {
+          "layout": "steps",
+          "question": "OpenCodeとAmazon Bedrockを接続してコーディングエージェントを使う流れ",
+          "nodes": [
+            "プロジェクトディレクトリに設定ファイルを保存する",
+            "OpenCodeを起動して対象モデルを選択する",
+            "コーディングエージェントが自律的に作業を進める"
+          ],
+          "result": "手動でのコーディングを行わずに、ブラウザ上で動くゲームなどのプロトタイプを構築できる"
+        },
+        "comments": [
+          {
+            "name": "積読ペンギン",
+            "text": "Z.aiのGLM 5.4がAmazon Bedrockで使えるようになったんだね。最新のフラグシップモデルだよ。",
+            "reply_to": null
+          },
+          {
+            "name": "名無し",
+            "text": "インフラを自分で建てんでもAPIでそのまま叩けるのはラクでええやんけ。",
+            "reply_to": 0
+          },
+          {
+            "name": "パキちゃん",
+            "text": "ループトランスフォーマーで2回パスを通す仕組み、なんだか頭が良さそうでわくわくする！",
+            "reply_to": 1
+          },
+          {
+            "name": "タナカラボ",
+            "text": "OpenCodeなどの外部ツールとつないでコーディングに使えるのは実用的でいいね。僕も試してみよう。",
+            "reply_to": 2
+          },
+          {
+            "name": "パキちゃん",
+            "text": "え、エージェントが勝手にゲームを作ってくれるの？めっちゃ楽しそうじゃん！",
+            "reply_to": 3
+          },
+          {
+            "name": "タナカラボ",
+            "text": "AWSのデータ境界内で推論が完結するセキュリティ面も、実務で使う上では大事なポイントだね。",
+            "reply_to": 4
+          },
+          {
+            "name": "名無し",
+            "text": "プロンプトやログがモデルの学習に使われない仕様なのも安心して使えてええな。",
+            "reply_to": 5
+          },
+          {
+            "name": "積読ペンギン",
+            "text": "グローバルな推論プロファイルを使えば、幅広いAWSリージョンからリクエストをルーティングできるよ。",
+            "reply_to": 6
+          }
+        ]
+      }
+    },
     {
       "id": "ad2eb3aab2a0fb08feb6f",
       "url": "https://zenn.dev/hrmstrsmgs/articles/8f1f0a277b1854",
@@ -1930,77 +1997,11 @@
           }
         ]
       }
-    },
-    {
-      "id": "af884f1243d921689997d",
-      "url": "https://zenn.dev/repogami/articles/f31533bfbd1dc8",
-      "source": "Zenn LLM",
-      "published_on": "2026-12-05",
-      "generated_at": "2026-12-06T06:55:28.304937+09:00",
-      "article_kind": "announcement",
-      "card": {
-        "title": "ローカルAI音声翻訳ソフトAletheion公開",
-        "lead": "音声文字起こしと英語から日本語への翻訳をWindowsとNVIDIA環境でローカル完結させるAletheionのv1.3.0がGitHubで公開されました。",
-        "changed": "完全ローカル処理により外部へのAPI送信ゼロを実現し、WhisperとローカルLLMサーバーや英語から日本語に特化したモデルで翻訳を行います。",
-        "example": "開発者の運用実績として、約379時間の音声を約90時間でローカル処理したことが報告されています。",
-        "caution": "v1.3.0のEXEファイルは未署名のためSmartScreen警告が出ます。またAIモデルは利用者自身で用意する必要があります。",
-        "diagram": {
-          "layout": "steps",
-          "question": "Aletheionのローカル処理はどの仕組みで動くか",
-          "nodes": [
-            "Whisperが音声を処理する",
-            "ローカルLLMサーバーが連携する"
-          ],
-          "result": "外部APIへ送信せずに翻訳を実行できる"
-        },
-        "comments": [
-          {
-            "name": "積読ペンギン",
-            "text": "外部APIへの送信ゼロで、WhisperとローカルLLMサーバーを使って完結するのは面白いね。",
-            "reply_to": null
-          },
-          {
-            "name": "パキちゃん",
-            "text": "EXEが未署名で警告が出るのはびっくりしそう。ちゃんと照合しないとだめだね。",
-            "reply_to": 0
-          },
-          {
-            "name": "タナカラボ",
-            "text": "僕も動かすときはSHA-256の照合をしっかり確認しておきたいな。",
-            "reply_to": 1
-          },
-          {
-            "name": "名無し",
-            "text": "GUIインストーラーにハードウェア診断や安全監視も付いてるみたいやで。",
-            "reply_to": 2
-          },
-          {
-            "name": "積読ペンギン",
-            "text": "そうそう、温度監視や自動ロールバック機能もあるから安心感があるよ。",
-            "reply_to": 3
-          },
-          {
-            "name": "タナカラボ",
-            "text": "別PCの実機検証はまだだから、自分の環境で動くか慎重に試すつもりだよ。",
-            "reply_to": 4
-          },
-          {
-            "name": "パキちゃん",
-            "text": "クラウドの従量課金を気にせず長い音声も翻訳できるのは嬉しい！",
-            "reply_to": 5
-          },
-          {
-            "name": "名無し",
-            "text": "GitHubでv1.3.0が公開されとるから気になる人はチェックやな。",
-            "reply_to": 6
-          }
-        ]
-      }
     }
   ],
   "addition_stats": {
     "day": "2026-12-19",
-    "count": 0,
+    "count": 1,
     "complete": true
   }
 }
