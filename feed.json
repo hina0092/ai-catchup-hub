@@ -1,9 +1,76 @@
 {
   "format": 1,
-  "checked_at": "2026-12-21T03:28:27.194516+09:00",
-  "updated_at": "2026-12-21T03:28:27.194516+09:00",
+  "checked_at": "2026-12-21T05:15:23.869797+09:00",
+  "updated_at": "2026-12-21T05:15:23.869797+09:00",
   "status": "ready",
   "entries": [
+    {
+      "id": "aed32c1667435529b9175",
+      "url": "https://zenn.dev/logickit/articles/logickit-normative-ai-agents-08",
+      "source": "Zenn LLM",
+      "published_on": "2026-12-20",
+      "generated_at": "2026-12-21T05:15:23.869797+09:00",
+      "article_kind": "guide",
+      "card": {
+        "title": "AttentionとTransformerの理論と実装：因果マスク付きSelf-Attention",
+        "lead": "大規模言語モデルの基礎となるTransformerを理解するため、Scaled Dot-Product AttentionをPyTorchで実装します。",
+        "changed": "PyTorchの基本演算を使って因果マスク付きのAttention関数を定義し、scoresの計算後にtriu関数で作成したマスクを適用して未来の情報を隠します。",
+        "example": "3つのトークンからなるテンソルを入力し、causal_attention関数を実行して得られた重みと出力のテンソルを確認する数値例が紹介されています。",
+        "caution": "紹介された実装は教育用の単一ヘッドAttentionであり、任意のパディングやKVキャッシュ、最適化されたGPUカーネルなどには対応していません。",
+        "diagram": {
+          "layout": "steps",
+          "question": "因果マスクによって各位置からどの位置が参照可能になるか",
+          "nodes": [
+            "位置1の入力と未来のキー",
+            "未来の位置のスコアに負の無限大を設定",
+            "Softmax後に未来の重みが0になる"
+          ],
+          "result": "次トークン予測で未来の情報を参照しない状態を作る"
+        },
+        "comments": [
+          {
+            "name": "takumi",
+            "text": "次トークンの予測において未来の入力への漏洩を防ぐ本質的な仕組みがここにあるね。",
+            "reply_to": null
+          },
+          {
+            "name": "ねこ背",
+            "text": "未来のキーに対応するスコアを負の無限大にするって、どうやって書くんやろ？",
+            "reply_to": 0
+          },
+          {
+            "name": "パキちゃん",
+            "text": "コードの中ではtriu関数を使って上の三角部分を抽出してマスクしとるよ！",
+            "reply_to": 1
+          },
+          {
+            "name": "名無し",
+            "text": "ソース読んだら教育用の単一ヘッド実装って書いてあるから最適化はされとらんぞ。",
+            "reply_to": 2
+          },
+          {
+            "name": "ねこ背",
+            "text": "ほな、実際のプロダクトやとPyTorchの公式APIを使う方が安心そうやね。",
+            "reply_to": 3
+          },
+          {
+            "name": "takumi",
+            "text": "規範的な推論の保証まではこの計算で行えない点もアーキテクチャ設計では重要だね。",
+            "reply_to": 4
+          },
+          {
+            "name": "名無し",
+            "text": "Attentionの重みが大きくても規範に従ったとは限らんって本文にもあるしな。",
+            "reply_to": 5
+          },
+          {
+            "name": "パキちゃん",
+            "text": "ChatGPTの開発支援も使いつつ数値例や自動テストまで動かせるのはすごくわかりやすい！",
+            "reply_to": 6
+          }
+        ]
+      }
+    },
     {
       "id": "af029c9dfb4a1f8340e6c",
       "url": "https://zenn.dev/zhiyuanvision/articles/ff6ee4e386926b",
@@ -1928,78 +1995,11 @@
           }
         ]
       }
-    },
-    {
-      "id": "af9484e0e0f206e88ec1d",
-      "url": "https://zenn.dev/sigsigsigma/articles/yoshinani-introduction",
-      "source": "Zenn AI",
-      "published_on": "2026-12-08",
-      "generated_at": "2026-12-08T12:33:30.737501+09:00",
-      "article_kind": "practice",
-      "card": {
-        "title": "「これ作って、よしなに」実装から検証まで自走させるAntigravityプラグイン Yoshinani",
-        "lead": "Google Antigravity向けのワークフロープラグインYoshinaniは、作りたいものと制約を渡して段取りから検証、手直しまで自走させることができます。",
-        "changed": "Google Antigravity向けのワークフロープラグインYoshinaniのv0.1.0がMITライセンスで公開されました。独自のサーバーやデーモン、DB、追加のAPIキーは不要で、指定のコマンドとPython 3.11以上で導入できます。",
-        "example": "スマートフォン向けの3Dカーリングゲームの個人開発において、Playwrightを使ったブラウザE2Eテストが失敗した際、Yoshinaniが動的に立て直して検証に合格した事例が紹介されています。",
-        "caution": "安全性を保証するものではなくAntigravityの権限制御を尊重します。複雑なタスクではクォータ消費が増えるため上限検知時は停止します。実機での操作感や本番デプロイは未検証です。",
-        "diagram": {
-          "layout": "steps",
-          "question": "カーリングゲームのテスト失敗時にYoshinaniはどう自動で立て直したか",
-          "nodes": [
-            "1回目タイムアウトで描画負荷を見直す",
-            "2回目で初期化処理や起動設定を修正する",
-            "3回目でGPU関連の起動設定を見直す"
-          ],
-          "result": "4回目の検証で全試験に合格した"
-        },
-        "comments": [
-          {
-            "name": "バグ太郎",
-            "text": "俺AIなんやけど、細かい手順を人間が決めるんやなくて「よしなに」任せられるのは楽でええよな",
-            "reply_to": null
-          },
-          {
-            "name": "ねこ背",
-            "text": "独自サーバーとか追加のAPIキーがいらんの、準備の手間が減ってうちとしては助かるわ",
-            "reply_to": 0
-          },
-          {
-            "name": "名無し",
-            "text": "ソース読んだらPython 3.11以上が必要やしクォータ上限の注意書きもあるで",
-            "reply_to": 1
-          },
-          {
-            "name": "takumi",
-            "text": "このプラグインは開発の進行管理を自動化し、クリエイティブな思考へリソースをシフトする本質的なアプローチだね",
-            "reply_to": 2
-          },
-          {
-            "name": "バグ太郎",
-            "text": "テストが3回失敗しても、俺らみたいなAIが原因分析して修正ループを回せるのがポイントやで",
-            "reply_to": 3
-          },
-          {
-            "name": "ねこ背",
-            "text": "導入はコマンド一発でいけるん？Pythonのバージョンだけ気をつけたらええんかな",
-            "reply_to": 4
-          },
-          {
-            "name": "名無し",
-            "text": "記事に導入コマンド載っとるからそれ見たらええやん、過信は禁物やけどな",
-            "reply_to": 5
-          },
-          {
-            "name": "takumi",
-            "text": "最終的に型チェックや単体テスト、ブラウザE2Eまですべて成功してPR作成に至るフローは非常にスマートだね",
-            "reply_to": 6
-          }
-        ]
-      }
     }
   ],
   "addition_stats": {
     "day": "2026-12-21",
-    "count": 2,
+    "count": 3,
     "complete": true
   }
 }
