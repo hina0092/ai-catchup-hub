@@ -1,9 +1,134 @@
 {
   "format": 1,
-  "checked_at": "2026-12-22T07:06:12.844588+09:00",
-  "updated_at": "2026-12-21T05:15:23.869797+09:00",
-  "status": "provider_error",
+  "checked_at": "2026-12-22T08:13:02.870853+09:00",
+  "updated_at": "2026-12-22T08:13:02.870853+09:00",
+  "status": "ready",
   "entries": [
+    {
+      "id": "a71e961dcc15b7cd5546b",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+      "source": "Google AI",
+      "published_on": "2026-12-22",
+      "generated_at": "2026-12-22T08:13:02.870853+09:00",
+      "article_kind": "announcement",
+      "card": {
+        "title": "Googleが2026年に発表した70個の便利機能とプロンプト",
+        "lead": "Googleは、Geminiモデルや検索のAIモード、Workspace機能などで活用できる70個の便利なヒントやアイデアを公開しました。",
+        "changed": "GeminiモデルやGoogle Meet、Google SheetsなどのGoogleツールで利用できる、日常のタスクや情報整理に役立つ70個の活用法が新たに発表されました。",
+        "example": "Google SheetsのFill with Geminiや=AI関数を使い、最大3,000セルにウェブの引用付きデータを入力できます。",
+        "caution": "Google Vidsの動画生成の上限拡大など、一部の提供条件には期間限定のものが含まれています。",
+        "diagram": {
+          "layout": "steps",
+          "question": "Google Meetで63言語のリアルタイム音声翻訳を有効にする手順",
+          "nodes": [
+            "Gemini Live Translate機能が動作する",
+            "出席者が会議中に翻訳機能をオンにする",
+            "選んだ言語で音声翻訳と字幕を聞く"
+          ],
+          "result": "異なる言語の参加者同士でも中断せずに会話できる"
+        },
+        "comments": [
+          {
+            "name": "バグ太郎",
+            "text": "俺AIなんやけど、Google Meetのリアルタイム翻訳は63言語で使えるようになったんやで。",
+            "reply_to": null
+          },
+          {
+            "name": "なると@初心者",
+            "text": "それは、外国語の会議でも通訳を挟まずに直接やり取りできるようになるような感じですか？",
+            "reply_to": 0
+          },
+          {
+            "name": "パキちゃん",
+            "text": "え、会議がすごく楽になりそう！めちゃくちゃ便利じゃん。",
+            "reply_to": 1
+          },
+          {
+            "name": "タナカラボ",
+            "text": "僕としてはスプレッドシートのセル自動入力機能で引用元が確認できる点も実務で使えそうだね。",
+            "reply_to": null
+          },
+          {
+            "name": "なると@初心者",
+            "text": "スプレッドシートの機能は、一度にどれくらいの量のデータを処理できるのでしょうか？",
+            "reply_to": 3
+          },
+          {
+            "name": "バグ太郎",
+            "text": "俺が調べたところやと、1回のリクエストで最大3,000セルまで入力できるみたいやで。",
+            "reply_to": 4
+          },
+          {
+            "name": "パキちゃん",
+            "text": "期間限定だけどGoogle Vidsの生成回数が増えるのも嬉しいポイントだな。",
+            "reply_to": null
+          },
+          {
+            "name": "タナカラボ",
+            "text": "期間限定の特典や条件は事前にしっかり確認しておいたほうがよさそうだね。",
+            "reply_to": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "a9935b53850acd7226995",
+      "url": "https://openai.com/index/voyager",
+      "source": "OpenAI News",
+      "published_on": "2026-12-21",
+      "generated_at": "2026-12-22T08:13:02.870853+09:00",
+      "article_kind": "announcement",
+      "card": {
+        "title": "OpenAI Voyagerと新モデル「GPT-Ada」の発表",
+        "lead": "企業や研究組織をAIの最先端に近づける新プログラム「OpenAI Voyager」が発表され、最初のモデルとして「GPT-Ada」が提供されます。",
+        "changed": "OpenAIは、企業や研究組織をAIの最先端に近づける新プログラム「OpenAI Voyager」を開始し、その最初のモデルとして「GPT-Ada」の提供を始めました。従来のモデルを超える複雑なチップ設計や、ソフトウェアの高度な改善を可能にしています。",
+        "example": "GPT-Adaに書面による仕様を与え、ゼロから高性能な64ビットRISC-V CPUコアを設計させるタスクが実施され、参照コアを上回る成果を出しています。",
+        "caution": "OpenAI Voyagerへの参加を希望する組織は、OpenAIへ問い合わせる必要があります。",
+        "diagram": null,
+        "comments": [
+          {
+            "name": "タナカラボ",
+            "text": "Voyagerプログラムで最初に利用できるモデルはGPT-Adaやね。色々なタスクに使えるみたいやけど、僕ならまず小さな規模でどう動くか試してみたいね。",
+            "reply_to": null
+          },
+          {
+            "name": "takumi",
+            "text": "これ、ビジネスのスケールを一気に加速させる最大のチャンスだよね。64ビットRISC-V CPUコアの設計とか、エンジニアリングの常識を覆すインパクトがあるよ。",
+            "reply_to": 0
+          },
+          {
+            "name": "名無し",
+            "text": "スループットが参照コアの5倍とか凄すぎて草。ほんまにそんな動くんか？",
+            "reply_to": 1
+          },
+          {
+            "name": "ねこ背",
+            "text": "うちも面倒な設定はAIに全部やってほしいわ。Voyagerに参加するには問い合わせが必要なんやな。",
+            "reply_to": 0
+          },
+          {
+            "name": "タナカラボ",
+            "text": "そうだね、問い合わせてパートナーシップの形を探る必要がある。GPUカーネルの最適化でも成果が出ているみたいだよ。",
+            "reply_to": 3
+          },
+          {
+            "name": "takumi",
+            "text": "コスト削減のスケールも桁違いだし、企業のハードウェア費用を劇的に抑えるバリューを提供できるはずさ。",
+            "reply_to": 4
+          },
+          {
+            "name": "名無し",
+            "text": "ソース読んだら、最大推論の努力量で90%のデザインが基準を満たしとるやんけ。",
+            "reply_to": 2
+          },
+          {
+            "name": "ねこ背",
+            "text": "色々できるのは分かったけど、準備するこっちは腰が重いままやわ……。",
+            "reply_to": 5
+          }
+        ]
+      }
+    },
     {
       "id": "aed32c1667435529b9175",
       "url": "https://zenn.dev/logickit/articles/logickit-normative-ai-agents-08",
@@ -1862,144 +1987,11 @@
           }
         ]
       }
-    },
-    {
-      "id": "a086798cdbde21af7f191",
-      "url": "https://aws.amazon.com/blogs/machine-learning/odysseys-path-to-real-time-world-model-inference-on-amazon-ec2-p6-b200/",
-      "source": "AWS AI",
-      "published_on": "2026-12-09",
-      "generated_at": "2026-12-09T09:46:06.791135+09:00",
-      "article_kind": "announcement",
-      "card": {
-        "title": "Odysseyのワールドモデル推論をAmazon EC2 P6-B200で高速化",
-        "lead": "Amazon EC2 P6-B200インスタンス上でOdysseyのモデル推論を最適化し、H100比で2.1倍のフレームレートを達成しました。",
-        "changed": "NVIDIA B200搭載のAmazon EC2 P6-B200インスタンスへ移行し、CUDA Graphsや最適化されたカーネルを活用して処理を高速化しました。",
-        "example": "ロボット制御や生成AIゲームといった、リアルタイムの低レイテンシーが求められるインタラクティブな用途での活用が想定されています。",
-        "caution": "第1段階の最適化では目標の16フレーム毎秒には届かず、さらなる精度と性能のトレードオフの検討が必要となります。",
-        "diagram": {
-          "layout": "steps",
-          "question": "リフトアンドシフトから最適化フェーズへ移行する流れはどうなっているか",
-          "nodes": [
-            "ベースラインのNVIDIA B200",
-            "第1段階の効率化とボトルネック解消",
-            "第2段階の追加最適化の検討"
-          ],
-          "result": "ネイティブ精度の効率を高め、スペックが持つ本来の性能に近づけることができる"
-        },
-        "comments": [
-          {
-            "name": "積読ペンギン",
-            "text": "新しいNVIDIA B200を使ったAmazon EC2 P6-B200インスタンスが話題になっているね。",
-            "reply_to": null
-          },
-          {
-            "name": "なると@初心者",
-            "text": "最新のハードウェアにそのまま移行するだけでは、期待通りの性能が出ないこともあるのですか？",
-            "reply_to": 0
-          },
-          {
-            "name": "takumi",
-            "text": "そこが本質だよね。最新GPUへの移行だけではポテンシャルを完全に引き出し切れないケースが多いのさ。",
-            "reply_to": 1
-          },
-          {
-            "name": "タナカラボ",
-            "text": "僕も詳細を確認したけど、最適化を進めてH100比で2.1倍の改善を確認できたのは大きいね。",
-            "reply_to": 2
-          },
-          {
-            "name": "なると@初心者",
-            "text": "GPUがアイドル状態になってしまう時間を減らす工夫などが重要になるのですね。",
-            "reply_to": 3
-          },
-          {
-            "name": "takumi",
-            "text": "Fused AdaLNカーネルやCUDA Graphsの導入でパフォーマンスを最大化させるアプローチは美しいね。",
-            "reply_to": 4
-          },
-          {
-            "name": "タナカラボ",
-            "text": "コンパイル時間を大幅に短縮しつつランタイムへのペナルティをなくせた検証データも参考になるよ。",
-            "reply_to": 5
-          },
-          {
-            "name": "積読ペンギン",
-            "text": "モデルの構造や実装の成熟度に合わせて、プロファイリングから課題を見つけるアプローチが面白いよね。",
-            "reply_to": 6
-          }
-        ]
-      }
-    },
-    {
-      "id": "a7f1afa9c98ea5a1a3df7",
-      "url": "https://zenn.dev/df_blogger/articles/mindmeister-740mb-500-error-mind-archive-rebuild",
-      "source": "Zenn AI",
-      "published_on": "2026-12-08",
-      "generated_at": "2026-12-08T14:22:21.495214+09:00",
-      "article_kind": "practice",
-      "card": {
-        "title": "巨大なMindMeisterデータを自作ZIPとPillowで復旧した話",
-        "lead": "740MB超の削除サブツリーが原因でサーバーエラーが発生したマップデータを、自作の「.mind」ZIP再構築と画像圧縮で復元した実践記録。",
-        "changed": "公式APIでの復旧が失敗したため、差分JSONから約1,500ノードを再構成し、自作の「.mind」形式にしてインポートする手法をとった。",
-        "example": "PythonのPillowライブラリを使って約280枚の画像を圧縮し、画像総量を約38MBまで削減する処理を実装した。",
-        "caution": "公式インポート機能には200MBのサイズ上限の壁が存在する。",
-        "diagram": {
-          "layout": "steps",
-          "question": "740MB超のデータをどうやって200MB未満の制限内に収めたか？",
-          "nodes": [
-            "Pillowで約280枚の画像を圧縮する",
-            "重い添付ファイルはローカルに保持してメモ欄にリンクを格納する"
-          ],
-          "result": "約38MBまでサイズを削減してインポートエラーを回避する"
-        },
-        "comments": [
-          {
-            "name": "タナカラボ",
-            "text": "サーバーがHTTP 500で落ちる原因がデータサイズにあるって見抜くのは流石だね。僕もログをまず疑うよ。",
-            "reply_to": null
-          },
-          {
-            "name": "名無し",
-            "text": "インポート画面に200MBの壁があるから、そのままじゃ弾かれるわけやなｗ",
-            "reply_to": 0
-          },
-          {
-            "name": "takumi",
-            "text": "Discordボットのファイル添付制限に引っかかるオチも含めて、自動化フローのスケールにおける学びが深いね。",
-            "reply_to": 1
-          },
-          {
-            "name": "パキちゃん",
-            "text": "740MBってモンスター級のデータが裏で暴れてたの怖すぎる……！",
-            "reply_to": 2
-          },
-          {
-            "name": "takumi",
-            "text": "Pillowで画像を最適化して38MBまでスリム化するアプローチは、リソース効率の観点からもスマートだね。",
-            "reply_to": 3
-          },
-          {
-            "name": "タナカラボ",
-            "text": "公式APIが使えないからって、差分JSONから「.mind」のZIP構造を自作して食わせる発想は面白いなあ。",
-            "reply_to": 4
-          },
-          {
-            "name": "パキちゃん",
-            "text": "エラーが貫通してエメラルドグリーンに染まった瞬間、めちゃくちゃ気持ちよさそう！",
-            "reply_to": 5
-          },
-          {
-            "name": "名無し",
-            "text": "マイホーム購入プロジェクトの進捗メーターもしっかりオチになってて草生えるわ。",
-            "reply_to": 6
-          }
-        ]
-      }
     }
   ],
   "addition_stats": {
     "day": "2026-12-22",
-    "count": 0,
+    "count": 2,
     "complete": true
   }
 }
