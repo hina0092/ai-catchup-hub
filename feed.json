@@ -1,9 +1,142 @@
 {
   "format": 1,
-  "checked_at": "2026-12-24T06:28:32.276859+09:00",
-  "updated_at": "2026-12-24T06:28:32.276859+09:00",
+  "checked_at": "2026-12-25T04:59:53.246027+09:00",
+  "updated_at": "2026-12-25T04:59:53.246027+09:00",
   "status": "ready",
   "entries": [
+    {
+      "id": "a99bfe6a1aca0fd4c5ac0",
+      "url": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/",
+      "source": "AWS AI",
+      "published_on": "2026-12-24",
+      "generated_at": "2026-12-25T04:59:53.246027+09:00",
+      "article_kind": "announcement",
+      "card": {
+        "title": "Amazon Bedrock AgentCoreで他社製ガードレールが利用可能に",
+        "lead": "Amazon Bedrock AgentCoreのポリシー機能において、他社製ガードレールの一般提供が開始されました。",
+        "changed": "Amazon Bedrock AgentCoreのポリシーにおいて、他社製ガードレールの一般提供が発表されました。プロンプトやモデルの応答、ツールのやり取りに対して、既存のセキュリティプロバイダーによるチェックを適用できます。",
+        "example": "カスタマーサポートのエージェントをAmazon Bedrock AgentCoreランタイムで実行する際、セキュリティチームが維持する既存のプロファイルを使ってプロンプトの安全性を確認できます。",
+        "caution": "プロバイダーに接続できない場合やタイムアウトが発生したときは、リクエストが拒否されます。",
+        "diagram": {
+          "layout": "steps",
+          "question": "Amazon Bedrock AgentCoreにおけるリクエストの流れはどうなっていますか？",
+          "nodes": [
+            "ユーザーやクライアントがゲートウェイへ送信",
+            "ポリシーエンジンがガードレールチェックを実行",
+            "評価結果に基づいてポリシー判定を適用"
+          ],
+          "result": "判定に応じてリクエストの許可や拒否、出力の抑制が行われます。"
+        },
+        "comments": [
+          {
+            "name": "ドパガキ",
+            "text": "もう外部のセキュリティツールをそのままAIエージェントに組み込めるってことか？",
+            "reply_to": null
+          },
+          {
+            "name": "なると@初心者",
+            "text": "それは、いつも会社で使っている安全確認のルールをそのままAIにも当てはめられるような感じでしょうか？",
+            "reply_to": 0
+          },
+          {
+            "name": "タナカラボ",
+            "text": "プロバイダーごとにAPIや資格情報を登録すれば、ポリシーのなかで個別の検出器やプロファイルを呼び出せるみたいだね。",
+            "reply_to": 1
+          },
+          {
+            "name": "バグ太郎",
+            "text": "せやで、ゲートウェイを通るリクエストをポリシーエンジンでしっかり判定してくれる仕組みやな。",
+            "reply_to": 2
+          },
+          {
+            "name": "ドパガキ",
+            "text": "エージェント側でいちいち面倒なコードを書かなくていいのは助かるな。",
+            "reply_to": 3
+          },
+          {
+            "name": "タナカラボ",
+            "text": "もしプロバイダーに繋がらなかったりタイムアウトすると、安全のためにリクエスト自体が拒否される仕様だから注意が必要だね。",
+            "reply_to": 4
+          },
+          {
+            "name": "なると@初心者",
+            "text": "セキュリティチームが普段チューニングしている設定をそのまま活かせるのはすごく安心ですね。",
+            "reply_to": 5
+          },
+          {
+            "name": "バグ太郎",
+            "text": "エラー時の挙動も含めて、本番運用前にしっかりテストモードで確認するのがコツやで。",
+            "reply_to": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "a7ee3dcdbb221f361d5e2",
+      "url": "https://zenn.dev/mimimi_flapjack/articles/56a70d6ef05e1e",
+      "source": "Zenn AI",
+      "published_on": "2026-12-24",
+      "generated_at": "2026-12-25T04:59:53.246027+09:00",
+      "article_kind": "practice",
+      "card": {
+        "title": "PyroclastによるWindows環境でのLLM検証結果",
+        "lead": "RX 7900 XTXとPyroclastを使い、Windows環境で256Kコンテキストや速度を測定した実践記録。",
+        "changed": "Pyroclast環境で256Kコンテキスト時に40.1 tok/sを記録し、llama.cpp ROCmと同等ながらVRAM使用量を抑えられたこと。",
+        "example": "日本語の長文ドキュメントを用いたプロンプト検証において、コンテキストの約80%の長さで全問正解を確認したこと。",
+        "caution": "測定はIntel Core i7-13700F、RX 7900 XTX 24GB、Windows 11などの特定条件下で行われていること。",
+        "diagram": {
+          "layout": "compare",
+          "question": "256KコンテキストにおけるPyroclastとllama.cppの比較",
+          "nodes": [
+            "Pyroclastは40.1 tok/s",
+            "llama.cpp ROCmは41.1 tok/s"
+          ],
+          "result": "速度はほぼ同等だがPyroclastのほうがVRAMを約3GB少なく抑えられる"
+        },
+        "comments": [
+          {
+            "name": "ねこ背",
+            "text": "他の環境だと2から10しか出なかったりするんやな。設定違いすぎひん？",
+            "reply_to": null
+          },
+          {
+            "name": "積読ペンギン",
+            "text": "Pyroclastを使うと256Kで40.1 tok/sが出て、llama.cppとほぼ同等なんだね。",
+            "reply_to": 0
+          },
+          {
+            "name": "パキちゃん",
+            "text": "え、同じくらいの速度ならメモリが少ないほうが絶対いいじゃん！",
+            "reply_to": 1
+          },
+          {
+            "name": "積読ペンギン",
+            "text": "そう、PyroclastのほうがVRAMを約3GB少なく抑えられるのがポイントみたい。",
+            "reply_to": 2
+          },
+          {
+            "name": "takumi",
+            "text": "俺としては、日本語長文のプロンプト検証で全問正解を出している点がハイパフォーマンスの証拠だね。",
+            "reply_to": 3
+          },
+          {
+            "name": "ねこ背",
+            "text": "でもこれインテルとRadeonの組み合わせやろ？ うちの環境でも動くかなあ。",
+            "reply_to": 4
+          },
+          {
+            "name": "takumi",
+            "text": "スペック条件がしっかり書かれているから、自分のマシン環境と照らし合わせるのがビジネスの基本だね。",
+            "reply_to": 5
+          },
+          {
+            "name": "積読ペンギン",
+            "text": "VRAMは19.5GBほど使っているから、24GBのGPUが必要になるみたいだよ。",
+            "reply_to": 6
+          }
+        ]
+      }
+    },
     {
       "id": "a172b42babdbafe5f92a1",
       "url": "https://aws.amazon.com/blogs/machine-learning/centralize-your-dashboards-in-aws-quick-with-agentic-bi-migration/",
@@ -1844,146 +1977,11 @@
           }
         ]
       }
-    },
-    {
-      "id": "a5283a4fa61c0caf3824f",
-      "url": "https://zenn.dev/deepgroove_blog/articles/d70c2d7f154603",
-      "source": "Zenn AI",
-      "published_on": "2026-12-11",
-      "generated_at": "2026-12-11T17:11:07.260295+09:00",
-      "article_kind": "practice",
-      "card": {
-        "title": "Claude Meetingsを使って朝会の指示を秘書botに連携する実践",
-        "lead": "ビデオ会議にClaudeを参加させるClaude Meetings機能を利用し、会議の記録から上司の指示を拾ってSlackの秘書botに渡す実践例です。",
-        "changed": "ビデオ会議にClaudeを参加者の1人として呼び、会議中の発言に対する受け答えや文字起こし、ノートの作成、表や図の作成、画面共有の記録の確認などのサポートを受けられる新機能の利用を実際に試しています。",
-        "example": "朝会の会議記録をClaudeのコネクタで読み込み、上司から受けた作業指示だけを抽出してSlackの自分用秘書botの作業一覧やTodoに自動で渡す工夫を行っています。",
-        "caution": "利用する際は会議の参加者全員に文字起こしをすることを事前に伝える必要があり、呼んでから参加するまでに時間がかかるほか、社外の人がいる会議やツールの使用量に関する設定には注意が必要です。",
-        "diagram": {
-          "layout": "steps",
-          "question": "Claude Meetingsをビデオ会議で使い始めるまでの手順はどうなっていますか？",
-          "nodes": [
-            "組織の管理者がカレンダー連携を有効にする",
-            "Meetの会議画面でAdd Claudeを押す",
-            "主催者が参加のリクエストの許可を押す"
-          ],
-          "result": "Claudeがビデオ会議に参加して記録やサポートを始められるようになります。"
-        },
-        "comments": [
-          {
-            "name": "ドパガキ",
-            "text": "Claudeをビデオ会議に参加させられる機能なんやな。会議の記録も残るのか。",
-            "reply_to": null
-          },
-          {
-            "name": "バグ太郎",
-            "text": "そうやで。画面左下のAdd Claudeを押して主催者が許可したら参加してくれる仕組みやな。",
-            "reply_to": 0
-          },
-          {
-            "name": "パキちゃん",
-            "text": "え、自動でノートも作ってくれるなんて最高！ 聞き取り間違いはあるみたいだけど。",
-            "reply_to": 1
-          },
-          {
-            "name": "ねこ背",
-            "text": "便利そうやけど、始める前に参加者全員の了承を取らなあかんのはちょっと気をつけるポイントやな。",
-            "reply_to": 2
-          },
-          {
-            "name": "ドパガキ",
-            "text": "会議中にチャットで言葉の意味を聞いたらすぐ答えてくれるのは助かるわ。",
-            "reply_to": 3
-          },
-          {
-            "name": "ねこ背",
-            "text": "朝会の記録を自動で読んで、上司の指示を自分の秘書botに渡すように工夫できるのは手間が減ってええな。",
-            "reply_to": 4
-          },
-          {
-            "name": "バグ太郎",
-            "text": "Slackへ送るときも事前に文面を確認してから送れるから勝手に送信される心配はないで。",
-            "reply_to": 5
-          },
-          {
-            "name": "パキちゃん",
-            "text": "メモを気にせず話に集中できるようになったっていう感想を見て私も使いたくなったー！",
-            "reply_to": 6
-          }
-        ]
-      }
-    },
-    {
-      "id": "ab9f3460ce7595620150f",
-      "url": "https://aws.amazon.com/blogs/machine-learning/how-jamf-built-an-agentic-ai-assistant-with-amazon-bedrock-agentcore/",
-      "source": "AWS AI",
-      "published_on": "2026-12-11",
-      "generated_at": "2026-12-11T16:09:39.691268+09:00",
-      "article_kind": "announcement",
-      "card": {
-        "title": "JamfがAmazon Bedrock AgentCoreでAIアシスタントを構築",
-        "lead": "JamfはAWSのサーバーレスインフラとAmazon Bedrockを活用し、自然言語でApple端末の管理データを検索できるAIアシスタントを構築しました。",
-        "changed": "初期のカスタムオーケストレーションから、製品の成熟に合わせてStrands Agents SDKとAmazon Bedrock AgentCoreを採用する構成へ移行しました。",
-        "example": "管理者は「OSのバージョン分布は？」「どのデバイスが規定のセキュリティ基準を満たしていない？」といった質問を自然言語で行えます。",
-        "caution": "Amazon Bedrock AgentCoreやAmazon Bedrockの提供状況や対応リージョンには違いがあります。",
-        "diagram": {
-          "layout": "steps",
-          "question": "JamfのAIアシスタントへリクエストが届いて回答が返るまでの流れは？",
-          "nodes": [
-            "管理者が自然言語で質問を入力する",
-            "APIゲートウェイでトークンを検証する",
-            "AgentCoreランタイムで動作する",
-            "Bedrock推論と読み取り専用ツール"
-          ],
-          "result": "認証されたユーザーの権限でAPIを呼び出し出典付きの回答を返す"
-        },
-        "comments": [
-          {
-            "name": "ねこ背",
-            "text": "質問を自然言語で打つだけで答えてくれるんや。週ごとの利用も3倍に増えてるらしいで。",
-            "reply_to": null
-          },
-          {
-            "name": "積読ペンギン",
-            "text": "そこが面白いところ！Strands Agents SDKやAgentCoreランタイムを使ってエージェントを動かしているよ。",
-            "reply_to": 0
-          },
-          {
-            "name": "タナカラボ",
-            "text": "既存のAPI経由でアクセス権限を守りながら問い合わせるから、何時間もの手作業を1回の対話に減らせるんだね。",
-            "reply_to": 1
-          },
-          {
-            "name": "takumi",
-            "text": "Amazon Bedrock Guardrailsがプロンプトインジェクションや有害なコンテンツを検知するセキュリティも本質的だね。",
-            "reply_to": 2
-          },
-          {
-            "name": "タナカラボ",
-            "text": "ミドルウェア層で認証済みのユーザーコンテキストをエージェントへ確実に引き渡す仕組みになっているよ。",
-            "reply_to": 3
-          },
-          {
-            "name": "ねこ背",
-            "text": "ツールの中身を自分でポチポチ探すより、質問する方が圧倒的に楽やもんなぁ。",
-            "reply_to": 4
-          },
-          {
-            "name": "積読ペンギン",
-            "text": "Bedrock Application Inference Profilesで会話モデルとツール実行モデルの負荷を分けているのもポイントだね。",
-            "reply_to": 5
-          },
-          {
-            "name": "takumi",
-            "text": "ベータ版で最も早く適応したのはベータを長く使ってきたベテラン管理者の皆さんというのは納得の成果だね。",
-            "reply_to": 6
-          }
-        ]
-      }
     }
   ],
   "addition_stats": {
-    "day": "2026-12-24",
-    "count": 3,
+    "day": "2026-12-25",
+    "count": 2,
     "complete": true
   }
 }
