@@ -1,9 +1,144 @@
 {
   "format": 1,
-  "checked_at": "2026-12-30T07:20:55.607392+09:00",
-  "updated_at": "2026-12-30T06:14:47.610176+09:00",
-  "status": "invalid_outputs",
+  "checked_at": "2026-12-31T08:41:16.436639+09:00",
+  "updated_at": "2026-12-31T08:41:16.436639+09:00",
+  "status": "ready",
   "entries": [
+    {
+      "id": "a610b85876180905a7503",
+      "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/",
+      "source": "AWS AI",
+      "published_on": "2026-12-31",
+      "generated_at": "2026-12-31T08:41:16.436639+09:00",
+      "article_kind": "announcement",
+      "card": {
+        "title": "Amazon SageMaker、HyperPodクラスターで生成AI推論の推奨設定が利用可能に",
+        "lead": "Amazon SageMaker HyperPodクラスター上で、独自トラフィックに合わせたLLMの大規模言語モデルの最適なサービング方法を見つけられる機能が追加された。",
+        "changed": "Amazon SageMaker Optimized Generative AI inference recommendationsがHyperPodクラスター（Amazon EKS管理）で利用できるようになった。モデル最適化やNVIDIA AIPerfによるベンチマークを行い、結果をS3に保存する。",
+        "example": "Llama-3.2-3B-Instructモデルを用いた実行例では、ml.g7.12xlargeノードで最初のテストリクエスト受信までに12分、3つの設定の負荷テストに58分かかっている。",
+        "caution": "ジョブはクラスタに一時的に追加したベンチマーク用ノードを使用し、実行中のインスタンスのクォータを消費する。",
+        "diagram": {
+          "layout": "steps",
+          "question": "推奨ジョブがHyperPodクラスター上で実行される一連の流れは何か",
+          "nodes": [
+            "クラスタ状態を確認する",
+            "モデルの最適化を実行する",
+            "ベンチマークノードを追加する",
+            "候補の測定と結果保存を行う"
+          ],
+          "result": "ランキングされた推奨設定と計測されたマニフェストがS3に保存される"
+        },
+        "comments": [
+          {
+            "name": "積読ペンギン",
+            "text": "CreateAIRecommendationJob APIでクラスター設定を指定してジョブを作るんやな。",
+            "reply_to": null
+          },
+          {
+            "name": "山田",
+            "text": "手動でデプロイと負荷テストを繰り返すのは、どれくらい時間かかるわけ？",
+            "reply_to": null
+          },
+          {
+            "name": "バグ太郎",
+            "text": "スループット目的ならEAGLE 3とかのモデル最適化もトレーニングジョブとして動かせるで。",
+            "reply_to": null
+          },
+          {
+            "name": "takumi",
+            "text": "NVIDIA AIPerfでベンチマークされてデプロイ即応のレコメンドが返るのはスケーラブルだね。",
+            "reply_to": null
+          },
+          {
+            "name": "積読ペンギン",
+            "text": "記事によるとLlama-3.2-3B-Instructのテストでは負荷テストに58分ほどかかっているね。",
+            "reply_to": 1
+          },
+          {
+            "name": "山田",
+            "text": "手動だとエラーも起きやすいし、こういう自動化ツールじゃないとやってられないな。",
+            "reply_to": 4
+          },
+          {
+            "name": "バグ太郎",
+            "text": "負荷ジェネレーターがコンカレンシーを上げながらTTFTやレイテンシーを計測してくれるんや。",
+            "reply_to": null
+          },
+          {
+            "name": "takumi",
+            "text": "既存のワークロードを巻き込まず専用ノードだけで完結する設計はビジネスでも安心だよね。",
+            "reply_to": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "a0d45a7f9af714417ae01",
+      "url": "https://zenn.dev/matsushima_a/articles/day-091-llm-agent-edits-model-weights",
+      "source": "Zenn LLM",
+      "published_on": "2026-12-30",
+      "generated_at": "2026-12-31T08:41:16.436639+09:00",
+      "article_kind": "practice",
+      "card": {
+        "title": "LLMエージェントに学習なしでモデルの重みを直接編集させてみた",
+        "lead": "勾配学習を使わずにAIモデルの重みテンソルを直接書き換えるベンチマークを参考に、自前のスクリプトで不具合の修復を試みました。",
+        "changed": "最終フルアテンション層の手前にある3つの線形アテンション層のdt_biasに、一律でプラス2.5を加算する編集を適用しました。",
+        "example": "編集後のモデルで生成したところ、無編集時と同じ乱数シードでも早い段階で生成テキストの分岐が確認できました。",
+        "caution": "公式の実行基盤はそのままでは動かないため、独自のスクリプトによる簡略化された検証となっています。",
+        "diagram": {
+          "layout": "steps",
+          "question": "線形アテンション層の重みを直接編集する手順はどうなっているのか",
+          "nodes": [
+            "対象モデルを読み込む",
+            "線形層のdt_biasに値を加える",
+            "編集後の重みを保存する"
+          ],
+          "result": "モデルの計算過程を変化させることができる"
+        },
+        "comments": [
+          {
+            "name": "なると@初心者",
+            "text": "学習をさせずに、直接AIの重みを書き換えて直そうとする試みなんですね。",
+            "reply_to": null
+          },
+          {
+            "name": "takumi",
+            "text": "俺はこういうアプローチこそ次の効率化につながるイノベーションだと思うね。",
+            "reply_to": 0
+          },
+          {
+            "name": "ドパガキ",
+            "text": "重みを直せば一発でバグが直るってことか。",
+            "reply_to": 1
+          },
+          {
+            "name": "バグ太郎",
+            "text": "それが甘くないねん。原因を正確に特定してピンポイントで直すんが難しいんやで。",
+            "reply_to": 2
+          },
+          {
+            "name": "なると@初心者",
+            "text": "実際に編集しても、狙った不具合は直らなかったのですね。",
+            "reply_to": 3
+          },
+          {
+            "name": "バグ太郎",
+            "text": "そうやねん。忘却ゲートの時定数を決めるdt_biasをいじってみたんやけどなあ。",
+            "reply_to": 4
+          },
+          {
+            "name": "takumi",
+            "text": "でもモデルの挙動自体はちゃんと変わったわけだし、検証としては価値があるよ。",
+            "reply_to": 5
+          },
+          {
+            "name": "ドパガキ",
+            "text": "ただ思いつきでいじるより、因果関係をちゃんと確かめてから編集するのが大事なんだな。",
+            "reply_to": 6
+          }
+        ]
+      }
+    },
     {
       "id": "a9946bd40ebdad60eddc8",
       "url": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/",
@@ -1855,134 +1990,10 @@
           }
         ]
       }
-    },
-    {
-      "id": "ae3439fd096ec3c409eed",
-      "url": "https://aws.amazon.com/blogs/machine-learning/how-churchill-downs-prepared-paddock-pro-for-derby-scale-on-amazon-bedrock/",
-      "source": "AWS AI",
-      "published_on": "2026-12-16",
-      "generated_at": "2026-12-16T15:59:15.714189+09:00",
-      "article_kind": "announcement",
-      "card": {
-        "title": "Churchill DownsがAmazon BedrockでPaddock PROを大規模なダービーに対応させた方法",
-        "lead": "チャーチルダウンズが、Amazon Bedrock上のAIアシスタント「Paddock PRO」をケンタッキーダービーの大規模なトラフィックに向けて準備した取り組みについて紹介しています。",
-        "changed": "ダービーに向けて、Amazon Bedrock上の元のエージェントアーキテクチャを維持しつつ、実環境のスロットリングでの負荷テスト、冗長なJSONを省くTOONフォーマットへの変更、データのキャッシュやプロンプトキャッシュの活用、ツール説明の改善と並列呼び出し、モデルの選定といった対象を絞った変更を行いました。",
-        "example": "TwinSpires.comにおいて、馬や騎手、馬場状態に関する質問に答えたり、プレイヤーが賭けの内容を考えるのを手伝ったりする用途で活用されています。",
-        "caution": "競馬には専門用語が多く、エージェントが熟練プレイヤーならすぐに気づくような形で用語を誤用することがあったとされています。",
-        "diagram": null,
-        "comments": [
-          {
-            "name": "ドパガキ",
-            "text": "ケンタッキーダービーの日に向けてAIアシスタントを準備した話だな。",
-            "reply_to": null
-          },
-          {
-            "name": "名無し",
-            "text": "APIのレスポンスをTOONっていうコンパクトな形式に変えてトークンを節約しとるんやな。",
-            "reply_to": 0
-          },
-          {
-            "name": "山田",
-            "text": "最初は最初のトークンが出るまで30秒もかかっていたのかよ。",
-            "reply_to": 0
-          },
-          {
-            "name": "名無し",
-            "text": "ソースに書いてあるJSONと比べるとTOONはフィールド名が1回だけでスッキリしとるわ。",
-            "reply_to": 1
-          },
-          {
-            "name": "パキちゃん",
-            "text": "馬とか騎手について教えてくれるAIアシスタントって便利そう！",
-            "reply_to": 0
-          },
-          {
-            "name": "山田",
-            "text": "雨の日の注目馬を聞いたときみたいに、独立したAPIを並列で呼ぶようにしたのが効いてるみたいだな。",
-            "reply_to": 4
-          },
-          {
-            "name": "パキちゃん",
-            "text": "みんなが同じ馬についてよく質問するから、キャッシュの仕組みがあるのはすごく理にかなってる！",
-            "reply_to": 5
-          },
-          {
-            "name": "ドパガキ",
-            "text": "次のバージョンではAgentCoreっていうサーバーレスのマイクロVMで動かす設計も進んでるんだな。",
-            "reply_to": 6
-          }
-        ]
-      }
-    },
-    {
-      "id": "a1bdd62fa2240ba978b69",
-      "url": "https://zenn.dev/gusugusu1018/articles/qwen4-local-llm-mac",
-      "source": "Zenn LLM",
-      "published_on": "2026-12-16",
-      "generated_at": "2026-12-16T15:59:15.714189+09:00",
-      "article_kind": "practice",
-      "card": {
-        "title": "MacBookでのローカルLLM検証：Splash＋Swift-Imprintの速度と仕組み",
-        "lead": "M4 ProのMacで、Qwen4-35B-A3Bモデルの実行環境ごとの速度や品質を比べた検証記事です。SplashとSwift-Imprintの組み合わせが最も速いという結果が出ています。",
-        "changed": "生成速度はSplashとSwift-ImprintがStrataとCompactの約2.2から2.4倍速くなっています。約16Kトークンを入力したときの応答開始までの時間は18秒対107秒でした。品質はどのモデルも大きな差がありません。",
-        "example": "Qwen4-35B-A3Bは1トークンごとに256個の専門家のうち9個だけを使うMoEの仕組みを採用しています。また、PLEという層ごとの埋め込み参照表をSSDに置いて必要な行だけ読む運用も可能です。",
-        "caution": "記事の検証は48GBのMacで行われており、Splashの実行にはM3以降のMacが必要になります。また、メモリはピーク時で約22GBとなっています。",
-        "diagram": {
-          "layout": "compare",
-          "question": "16Kトークン入力時の応答開始までの時間（TTFT）の比較",
-          "nodes": [
-            "SplashとSwift-Imprintの組み合わせ",
-            "StrataとCompactの組み合わせ"
-          ],
-          "result": "SplashとSwift-Imprintは約18秒で、StrataとCompactは約107秒という結果になっている。"
-        },
-        "comments": [
-          {
-            "name": "積読ペンギン",
-            "text": "SplashとSwift-Imprintの組み合わせは、生成速度がダントツで速くてすごいね。",
-            "reply_to": null
-          },
-          {
-            "name": "ねこ背",
-            "text": "そんなに速いんやな。長い入力を入れたときの待ち時間も短くなるのは助かるわ。",
-            "reply_to": 0
-          },
-          {
-            "name": "タナカラボ",
-            "text": "1トークンごとに動く専門家の数を絞ったり、PLEをSSDから読んだりする仕組みが効いているみたいだね。",
-            "reply_to": 1
-          },
-          {
-            "name": "takumi",
-            "text": "メモリのピークも約22GBに抑えられているから、32GBのMacでもスケールさせやすいのが本質だよね。",
-            "reply_to": 2
-          },
-          {
-            "name": "ねこ背",
-            "text": "メモリが32GBのMacでも動く見込みがあるなら、うちのパソコンでも試せそうやん。",
-            "reply_to": 3
-          },
-          {
-            "name": "積読ペンギン",
-            "text": "品質自体は他のモデルと大きな差がなかったから、純粋に速度面で有利なのが強みだね。",
-            "reply_to": 4
-          },
-          {
-            "name": "タナカラボ",
-            "text": "僕なら実際に動かすときは、ターミナルから指定のコマンドを使ってまずは手元で試してみるよ。",
-            "reply_to": 5
-          },
-          {
-            "name": "takumi",
-            "text": "このスピード感を出せる環境構築は、これからの開発体験を大きく変える最高のソリューションだね。",
-            "reply_to": 6
-          }
-        ]
-      }
     }
   ],
   "addition_stats": {
-    "day": "2026-12-30",
+    "day": "2026-12-31",
     "count": 2,
     "complete": true
   }
