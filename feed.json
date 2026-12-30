@@ -1,8 +1,8 @@
 {
   "format": 1,
-  "checked_at": "2026-12-31T08:41:16.436639+09:00",
+  "checked_at": "2026-12-31T08:42:47.492734+09:00",
   "updated_at": "2026-12-31T08:41:16.436639+09:00",
-  "status": "ready",
+  "status": "provider_error",
   "entries": [
     {
       "id": "a610b85876180905a7503",
