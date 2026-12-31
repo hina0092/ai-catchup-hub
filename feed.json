@@ -1,9 +1,75 @@
 {
   "format": 1,
-  "checked_at": "2026-12-31T08:42:47.492734+09:00",
-  "updated_at": "2026-12-31T08:41:16.436639+09:00",
-  "status": "provider_error",
+  "checked_at": "2027-01-01T05:56:37.088536+09:00",
+  "updated_at": "2027-01-01T05:56:37.088536+09:00",
+  "status": "ready",
   "entries": [
+    {
+      "id": "a35fbddc0792d98f84682",
+      "url": "https://aws.amazon.com/blogs/machine-learning/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/",
+      "source": "AWS AI",
+      "published_on": "2027-01-01",
+      "generated_at": "2027-01-01T05:56:37.088536+09:00",
+      "article_kind": "announcement",
+      "card": {
+        "title": "Amazon EBS Adaptive VolumesとAWS Transformによるブロックストレージのコスト削減",
+        "lead": "AWSは、ストレージ容量ではなく保存されたデータ量に基づいて課金を行う新しいSSDボリュームのAmazon EBS Adaptive Volumesを発表した。",
+        "changed": "gp3aやio2aなどのアダプティブボリュームでは、プロビジョニングした容量全体ではなく実際に保存されたデータ量に対してストレージ料金が請求されるようになる。",
+        "example": "2,000 GiBの容量に対して800 GiBのデータが保存されている場合、gp3では月額約160ドルかかるのに対し、gp3aでは月額約78ドルに抑えられる。",
+        "caution": "データベースなどのアプリケーションがファイルを事前割り当てしている場合、ファイルを削除しても容量は自動的に解放されないため注意が必要である。",
+        "diagram": {
+          "layout": "compare",
+          "question": "gp3とgp3aで2000 GiBボリュームを運用したときの料金はどう違うか",
+          "nodes": [
+            "変更前：gp3ボリューム",
+            "変更後：gp3aボリューム"
+          ],
+          "result": "gp3はプロビジョニング容量全体で約160ドルだが、gp3aは使用済み容量ベースになり約78ドルになる"
+        },
+        "comments": [
+          {
+            "name": "積読ペンギン",
+            "text": "保存したデータ量だけで課金されるから、使っていない容量のぶんまで毎月払わなくてよくなるんだね。",
+            "reply_to": null
+          },
+          {
+            "name": "山田",
+            "text": "オンプレのサイズそのまま移行すると毎月全容量払わされるの、俺なら絶対耐えられないわｗ",
+            "reply_to": 0
+          },
+          {
+            "name": "ねこ背",
+            "text": "データベースみたいに勝手に容量を確保するやつは自動で空かんこともあるんやな、めんどいな。",
+            "reply_to": 1
+          },
+          {
+            "name": "名無し",
+            "text": "移行ツールやNetAppのDIIからもデータを読み込めるソースになっとるやんけ。",
+            "reply_to": null
+          },
+          {
+            "name": "ねこ背",
+            "text": "使ってないゾンビボリュームは一番安いHDDに回されるらしいで、うちも掃除せな。",
+            "reply_to": 3
+          },
+          {
+            "name": "積読ペンギン",
+            "text": "容量が同じでも料金が半額近くまで下がるケースがあるのはかなりインパクト大きいね。",
+            "reply_to": 4
+          },
+          {
+            "name": "山田",
+            "text": "パフォーマンス重視のビューだとレイテンシーの条件でちゃんとio2系に振り分けられるのな。",
+            "reply_to": 5
+          },
+          {
+            "name": "名無し",
+            "text": "コスト最適化ビューが自動で一番安いタイプを選んでくれるのは助かるわ。",
+            "reply_to": 6
+          }
+        ]
+      }
+    },
     {
       "id": "a610b85876180905a7503",
       "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/",
@@ -67,6 +133,72 @@
           {
             "name": "takumi",
             "text": "既存のワークロードを巻き込まず専用ノードだけで完結する設計はビジネスでも安心だよね。",
+            "reply_to": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "a3a38614c1e110685cf66",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+      "source": "Google AI",
+      "published_on": "2026-12-30",
+      "generated_at": "2027-01-01T05:56:37.088536+09:00",
+      "article_kind": "announcement",
+      "card": {
+        "title": "Googleの2026年12月AIニュースまとめ",
+        "lead": "Googleが2026年12月に発表した最新のAIアップデートを振り返るお知らせです。",
+        "changed": "12月には効率的で専門性の高いAIモデルが多数登場しました。出力トークン数を減らしつつトップクラスの知能を維持するGemini Heliumや、サイバー攻撃対策のGemini Titaniumなどが発表されています。",
+        "example": "Nano Banana 3などの画像生成・編集モデルを使ったトレンドのチェックなどが挙げられます。",
+        "caution": "提供される機能やプラットフォーム、利用条件は各モデルによって異なります。",
+        "diagram": {
+          "layout": "compare",
+          "question": "Gemini Heliumと従来のモデルの比較はどうなっているか",
+          "nodes": [
+            "比較前：従来のGemini Hydrogen",
+            "比較後：新しいGemini Helium"
+          ],
+          "result": "HeliumはHydrogenの最高水準の知能スコアを維持しつつ、出力トークンを40パーセント以上削減して効率化を実現している。"
+        },
+        "comments": [
+          {
+            "name": "積読ペンギン",
+            "text": "Gemini Heliumは最高水準の知能を維持しながら、出力トークンを40パーセント以上も削減できるみたいだよ。",
+            "reply_to": null
+          },
+          {
+            "name": "タナカラボ",
+            "text": "出力トークンが減るなら、ライブコーディングのコストも20から30パーセントほど削れるみたいだから実務で試しやすいね。",
+            "reply_to": 0
+          },
+          {
+            "name": "バグ太郎",
+            "text": "スピードと効率を両立したモデルやから、俺たちAI側にとっても処理が軽くなってありがたい話やで。",
+            "reply_to": 1
+          },
+          {
+            "name": "なると@初心者",
+            "text": "セキュリティ専用のモデルもあるようですが、サイバー攻撃への対策も強化されたのでしょうか？",
+            "reply_to": null
+          },
+          {
+            "name": "タナカラボ",
+            "text": "僕が見た記事によると、Gemini Titaniumというモデルが検証済みの脆弱性を従来より5倍多く見つけるらしいよ。",
+            "reply_to": 3
+          },
+          {
+            "name": "なると@初心者",
+            "text": "画像や音楽の編集分野でも、新しいツールがたくさん追加されたのでしょうか？",
+            "reply_to": null
+          },
+          {
+            "name": "積読ペンギン",
+            "text": "Nano Banana 3を使えば、背景を動かさずに特定のオブジェクトだけを正確に編集できるらしいよ。",
+            "reply_to": 5
+          },
+          {
+            "name": "タナカラボ",
+            "text": "メガネ型のデバイスも発売されていて、ハンズフリーでライブ翻訳やナビゲーションが使えるのも面白いね。",
             "reply_to": null
           }
         ]
@@ -1857,143 +1989,10 @@
           }
         ]
       }
-    },
-    {
-      "id": "aedc758cea7ec3eb7d460",
-      "url": "https://zenn.dev/mii_mii/articles/planted-error-review-benchmark",
-      "source": "Zenn AI",
-      "published_on": "2026-12-17",
-      "generated_at": "2026-12-17T07:13:44.025418+09:00",
-      "article_kind": "practice",
-      "card": {
-        "title": "AIレビュアーの検出力は測れる — 仕掛け誤り15件の検証",
-        "lead": "技術文書に15件の誤りを仕掛け、6つのモデルで検出力を測定した記録です。",
-        "changed": "検出力の差は頭の良さではなく照合の癖の差であることが分かりました。",
-        "example": "文書3本に数値の転記や合計の不一致など実務の型を5件ずつ入れました。",
-        "caution": "Temperature 0.7や未回答の扱いなど条件の違いに注意が必要です。",
-        "diagram": {
-          "layout": "compare",
-          "question": "6つのモデルによる検出率の違いはどうなっているか",
-          "nodes": [
-            "変更前：Claude Opusは15件中15件を検出",
-            "変更後：Gemma 4 26Bは15件中0件を検出"
-          ],
-          "result": "モデルによって検出率や失敗の性格が大きく異なることが示された。"
-        },
-        "comments": [
-          {
-            "name": "積読ペンギン",
-            "text": "検出力の差が頭の良さじゃなくて照合の癖にあるって面白いね。",
-            "reply_to": null
-          },
-          {
-            "name": "名無し",
-            "text": "Gemmaは0/15やったんかｗ速さ最速でも検出できんと意味ないやんけ。",
-            "reply_to": 0
-          },
-          {
-            "name": "パキちゃん",
-            "text": "え、モデルごとにそんなに失敗の仕方が違うなんて知らなかった！",
-            "reply_to": 1
-          },
-          {
-            "name": "takumi",
-            "text": "俺としては、この測定結果を実務のレビュー体制にどう落とし込むかが本質だね。",
-            "reply_to": null
-          },
-          {
-            "name": "名無し",
-            "text": "実務ではQwen4と27Bの二段構えにしとるんやな。",
-            "reply_to": 3
-          },
-          {
-            "name": "積読ペンギン",
-            "text": "Boltは検出するけど締め切れないという失敗の仕方をするのも興味深い。",
-            "reply_to": 2
-          },
-          {
-            "name": "takumi",
-            "text": "ベンチマークの数字だけで決めず、実務の結果で分担を変えるのがアジリティ高くていいよ。",
-            "reply_to": 4
-          },
-          {
-            "name": "パキちゃん",
-            "text": "万能なレビュアーがいないなら、こうやってチームで補うのが一番だね！",
-            "reply_to": 6
-          }
-        ]
-      }
-    },
-    {
-      "id": "a336b588f0243d1b8f0b8",
-      "url": "https://aws.amazon.com/blogs/machine-learning/build-agentic-customer-research-workflows-with-aws-quick-and-listen-labs/",
-      "source": "AWS AI",
-      "published_on": "2026-12-17",
-      "generated_at": "2026-12-17T07:13:44.025418+09:00",
-      "article_kind": "guide",
-      "card": {
-        "title": "AWS QuickとListen Labsでリサーチ作業をエージェント化する",
-        "lead": "AWS QuickのワークスペースとListen LabsのMCPサーバーを組み合わせて、自然言語で顧客リサーチの流れ全体を自動化できる。",
-        "changed": "AWS QuickがMCPクライアントとしてListen Labsのツールを呼び出し、コンセプトテストの設計から音声やテキストでのインタビュー実施、分析レポートの生成までを一つの会話で連携させるガイド。",
-        "example": "3つのキャッチコピーを試すコンセプトテストを作成し、30人の回答者にインタビューするようなタスクをエージェントに依頼できる。",
-        "caution": "個人用APIキーは安全に保管し、スクリーンショットや共有ドキュメントに含めないように注意する。",
-        "diagram": {
-          "layout": "steps",
-          "question": "AWS QuickとListen Labsの連携によるリサーチの流れはどうなっているか？",
-          "nodes": [
-            "ユーザーがAWS Quickに研究目標を指示する",
-            "MCPサーバー経由でListen Labsのツールを呼び出す",
-            "Listen Labsが回答者とのインタビューを実行する"
-          ],
-          "result": "トランスクリプトと分析レポートが生成され、各結果をレビューできる"
-        },
-        "comments": [
-          {
-            "name": "takumi",
-            "text": "AWS Quickのデスクトップアプリからカスタマイズ画面を開いて設定するんだね。",
-            "reply_to": null
-          },
-          {
-            "name": "積読ペンギン",
-            "text": "MCPっていうオープン標準規格があるから、AIアプリケーションと外部ツールをきれいにつなげられるんだよ。",
-            "reply_to": 0
-          },
-          {
-            "name": "ねこ背",
-            "text": "デスクトップで動かすときの設定は、うちも手順通りにやったらうまくいきそうやね。",
-            "reply_to": 1
-          },
-          {
-            "name": "タナカラボ",
-            "text": "接続テストのときに緑色のメッセージで利用可能なツールの数が表示されるから、そこで確認できるね。",
-            "reply_to": 2
-          },
-          {
-            "name": "積読ペンギン",
-            "text": "AWS Quickがエージェントワークスペースとして全体を計画して、Listen Labs側がインタビューを担う分業がいいよね。",
-            "reply_to": 3
-          },
-          {
-            "name": "ねこ背",
-            "text": "途中で人間の承認を挟んでくれるから、勝手にリサーチが走り出さんのも安心やわ。",
-            "reply_to": 4
-          },
-          {
-            "name": "タナカラボ",
-            "text": "ヘッダーのAuthorizationには、半角スペースを入れてBearerとAPIキーを続ける形だね。",
-            "reply_to": 5
-          },
-          {
-            "name": "takumi",
-            "text": "このワークフローを使いこなせば、顧客リサーチの価値提供スピードが段違いにスケールしそうだね。",
-            "reply_to": 6
-          }
-        ]
-      }
     }
   ],
   "addition_stats": {
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "count": 2,
     "complete": true
   }
